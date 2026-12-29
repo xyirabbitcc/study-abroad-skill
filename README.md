@@ -1,2 +1,72 @@
-# study-abroad-skill
-留学申请全流程 Agent Skill｜从博导视角联审 RP 和 CV，覆盖选校、套磁、文书、面试、奖学金与网申。PhD &amp; graduate admissions toolkit for Codex and Claude Code. Try bilingual prompts and check your application locally.
+# Study Abroad Skill · 留学申请助手
+
+**团队访谈了 30 个人，导师问你亲自做了什么。你的 CV 经得起这句追问吗？**
+
+一个面向留学申请的开源 Agent Skill。让 Codex 或 Claude Code 从博导视角联审研究计划（RP）和学术简历（CV），也能从选校、套磁、文书一路跟到奖学金、网申、面试和入学。
+
+**[在线试用，无需安装](https://xyirabbitcc.github.io/study-abroad-skill/)**　·　[English](README.en.md)　·　[14 个双语提示词](examples/prompts.md)　·　[查看 SKILL.md](skills/study-abroad/SKILL.md)　·　[MIT](LICENSE)
+
+[![虚构 CV 示例。将主持 30 场访谈改为招募 6 名参与者并查档核对日期。](assets/review.svg)](examples/supervisor-review.md)
+
+## 先试一次博导联审
+
+假设 CV 写着 *Led 30 interviews*，实际访谈由另外两人完成。申请人亲自招募了 6 人，查过地方报纸，核对了有冲突的日期。这份经历能支持什么样的研究计划？
+
+| 导师会问 | 这套 Skill 怎么处理 |
+|---|---|
+| 你做了哪一步？ | 找到有记录的动作，改为 *Recruited six of the team’s 30 participants and checked conflicting dates against a local newspaper archive.* |
+| 哪天才算停业？ | RP 把公告日和最后营业日分开，先检查日期定义能否解释两种记录的差异。 |
+| 访谈没拿到复用许可怎么办？ | 先用公开档案评估覆盖范围，明确哪些结论仍需取得访谈授权。 |
+
+[打开完整虚构案例](examples/supervisor-review.md) · [试试改变一条事实](examples/supervisor-review.md#自测--try-a-counterexample) · [复制联审提示词](https://xyirabbitcc.github.io/study-abroad-skill/#pi)
+
+## 选一种用法
+
+**想先体验**　打开[在线练习](https://xyirabbitcc.github.io/study-abroad-skill/)，看导师如何追问，复制提示词到自己常用的助手。页面还可以[本地检查字数、占位符和串校名](https://xyirabbitcc.github.io/study-abroad-skill/#check)。网页提供预设案例与规则检查，实际 AI 评审在你选择的助手中完成。
+
+**想使用完整 Skill**　可在自己的项目目录里通过 [Skills CLI](https://github.com/vercel-labs/skills) 选择目标工具。
+
+```bash
+npx skills add xyirabbitcc/study-abroad-skill --skill study-abroad
+```
+
+也可[下载源码 ZIP](https://github.com/xyirabbitcc/study-abroad-skill/archive/refs/heads/main.zip)，把完整的 [`skills/study-abroad/`](skills/study-abroad/) 目录复制到下表路径。请保留子目录，指南和脚本使用相对路径。
+
+| 工具 | 项目内的入口文件 | 在新会话中调用 |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/study-abroad/SKILL.md` | `$study-abroad` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/study-abroad/SKILL.md` | `/study-abroad` |
+
+```text
+$study-abroad 模拟目标导师，先分别读我的 RP 和 CV，再把每个研究目标对到
+已有证据。找出一个我夸大了的贡献、一个可能推翻提案的结果，以及三道
+需要我亲自回答的面试追问。先给评语，保留原稿。
+```
+
+## 按当前阶段开始
+
+| 我想做什么 | 直接试 | 对应指南 |
+|---|---|---|
+| 规划、选校、找经费 | [倒排一周](https://xyirabbitcc.github.io/study-abroad-skill/#plan) · [筛项目](https://xyirabbitcc.github.io/study-abroad-skill/#shortlist) | [规划](skills/study-abroad/references/roadmap.md) · [导师匹配与套磁](skills/study-abroad/references/selection.md) |
+| 精修 RP 和 CV | [研究计划](https://xyirabbitcc.github.io/study-abroad-skill/#rp) · [简历](https://xyirabbitcc.github.io/study-abroad-skill/#cv) | [博导复审](skills/study-abroad/references/supervisor-review.md) · [双稿核查](skills/study-abroad/references/rp-cv-check.md) |
+| SOP、PS、推荐、奖学金 | [拆题](https://xyirabbitcc.github.io/study-abroad-skill/#sop) · [资助](https://xyirabbitcc.github.io/study-abroad-skill/#funding) | [文书](skills/study-abroad/references/writing.md) · [Fellowship](skills/study-abroad/references/fellowships.md) |
+| 面试、网申、补件 | [模拟面试](https://xyirabbitcc.github.io/study-abroad-skill/#interview) · [提交前检查](https://xyirabbitcc.github.io/study-abroad-skill/#submit) | [递交与面试](skills/study-abroad/references/application.md) · [复用旧材料](skills/study-abroad/references/reuse.md) |
+| 比较 offer、准备到校 | [算自付](https://xyirabbitcc.github.io/study-abroad-skill/#offer) · [入学清单](https://xyirabbitcc.github.io/study-abroad-skill/#arrival) | [录取与入学](skills/study-abroad/references/enrollment.md) |
+
+## 不调用模型也能做的检查
+
+[四个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。
+
+```bash
+python3 skills/study-abroad/scripts/check_text.py sop.txt --words 500 --avoid "Old University"
+python3 skills/study-abroad/scripts/check_pair.py --rp proposal.md --cv cv.md --numeric-refs
+python3 skills/study-abroad/scripts/review_materials.py academic.docx --base original.docx --keep Publications
+```
+
+[申请看板与命令示例](skills/study-abroad/references/workspace.md) · [如何运行测试](CONTRIBUTING.md)
+
+工具检查可定位的文字、编号与已记录状态，事实、引文含义和提交结果需回原件确认。资料请留在仓库外。网页检查在浏览器内运行。复制到其他 AI 工具的内容遵循对应服务的数据规则。使用前核实各项目对 AI、修改和独立完成的要求，申请人负责最终材料与声明。
+
+## 一起改进
+
+如果它帮你发现了一句经不起追问的话，欢迎点 **Star** 收藏。也欢迎[用虚构材料提一个 Issue](https://github.com/xyirabbitcc/study-abroad-skill/issues/new/choose)，告诉我们导师还会怎么追问。[贡献方式](CONTRIBUTING.md) · [MIT 许可](LICENSE)

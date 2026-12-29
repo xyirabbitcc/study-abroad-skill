@@ -1,0 +1,32 @@
+# Private drafts and application files
+private/
+drafts/
+applications/
+*.docx
+*.doc
+*.pdf
+*.xlsx
+*.pptx
+*.csv
+*.zip
+.env
+.env.*
+*.pem
+*.key
+
+# Local tools
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+
+# Automatically generated applicant records
+申请档案.md
+项目卡.md
+!skills/study-abroad/assets/申请档案.md
+!skills/study-abroad/assets/项目卡.md
+进度总览.md
+设置.json
+项目/

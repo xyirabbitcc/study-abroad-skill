@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="模拟博导联审研究计划与学术简历，试用 14 组中英文留学申请提示词，本地检查字数、占位符和串校名。An open-source PhD and graduate application skill.">
+<meta name="theme-color" content="#f8f7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Study Abroad Skill · 留学申请助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230b584f' rx='9'/%3E%3Cpath d='M5 19L34 7 25 34 18 23 5 19ZM18 23L34 7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="prompts.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="#top" class="brand"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><rect width="40" height="40" fill="#0b584f" rx="9"/><path d="M6 19L33 8 25 33 18 23 6 19ZM18 23L33 8" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>Study Abroad<span>Skill</span></a>
+<a class="navlink" href="#library" data-en="Prompts">提示词</a>
+<a class="navlink" href="#check" data-en="Draft check">查错</a>
+<button id="language" class="bare" data-en="中文">English</button>
+<a class="star" href="https://github.com/xyirabbitcc/study-abroad-skill"><span aria-hidden="true">☆</span> GitHub</a>
+</nav></header>
+<main class="wrap" id="top">
+<section class="hero">
+<div class="intro">
+<div class="kicker">01 &nbsp; / &nbsp; SUPERVISOR REVIEW</div>
+<h1 data-en="Your team ran 30 interviews.">团队访谈了 30 人，</h1>
+<p class="accent" data-en="What did you do?">你亲自做了什么？</p>
+<p class="sub" data-en="Try a supervisor’s follow-up question. Then take a prompt to your own assistant to review a proposal, a CV or an application.">先看导师会怎么追问，再用 14 组双语提示词，和自己的 AI 助手一起打磨研究计划、简历和申请文书。</p>
+<div class="actions"><a class="primary" href="#pi" data-en="Try a paired review ↓">试试 RP 与 CV 联审 ↓</a><a class="under" href="#check" data-en="Check a draft">本地查错</a></div>
+</div>
+<div class="casewrap">
+<div class="case">
+<div class="row"><div id="tabs" class="switch" role="group" aria-label="Cases"><button data-case="0" aria-pressed="true">CV</button><button data-case="1" aria-pressed="false">RP</button><button data-case="2" aria-pressed="false" data-en="Email">套磁信</button></div><span class="small" data-en="Fictional case">虚构案例</span></div>
+<div aria-live="polite">
+<p class="claim" lang="en"><mark id="claim">Led 30 interviews.</mark></p>
+<p id="fact"></p>
+<div class="note"><b data-en="Supervisor’s question">导师追问</b><p id="ask"></p></div>
+<button id="reveal" aria-expanded="false" aria-controls="revision" class="textbtn" data-en="Show the revision ＋">查看修改 ＋</button>
+<div id="revision" hidden><p lang="en" id="better"></p><p id="why" class="small"></p></div>
+</div></div></div>
+</section>
+<section id="library">
+<div class="kicker">02 &nbsp; / &nbsp; PROMPT LIBRARY</div>
+<div class="row headings"><h2 data-en="What are you working on?">你申请到哪一步了？</h2><span class="small" data-en="14 prompts · English & Chinese">14 组提示词 · 中英双语</span></div>
+<div class="tools">
+<div>
+<label for="select" data-en="Choose a task">选择任务</label>
+<select id="select"></select>
+<div id="picks" class="chips"></div>
+</div>
+<article class="paper">
+<div class="row"><div id="number" class="kicker"></div><button id="link" class="bare" data-en="Copy link ↗">复制链接 ↗</button></div>
+<h3 id="task"></h3>
+<p id="prompt"></p>
+<div class="actions"><button id="copy" class="primary" data-en="Copy prompt">复制提示词</button><span id="feedback" role="status"></span></div>
+</article></div>
+<p class="small tip" data-en="Paste a prompt into your assistant with permitted, redacted material. For the complete guides and scripts, get the Skill on GitHub.">复制到你常用的 AI 助手，再附上项目允许处理的脱敏材料。GitHub 上的完整 Skill 还包含分阶段指南和本地脚本。</p>
+</section>
+<section id="check">
+<div class="kicker">03 &nbsp; / &nbsp; LOCAL DRAFT CHECK</div>
+<h2 data-en="Catch a name left in the wrong draft.">提交前，查查有没有写错学校。</h2>
+<p class="hint" data-en="Runs in this tab. No model call, upload or saving by this page. Try the fictional sample first.">本页只在当前标签页按规则查错，不调用模型，不上传或保存输入。可以先用虚构样例试试。</p>
+<div class="checker">
+<div><div class="row"><label for="draft" data-en="Draft text">文书片段</label><div><button class="bare" id="sample" data-en="Load sample">填入样例</button><button class="bare" id="clear" data-en="Clear">清空</button></div></div>
+<textarea id="draft" spellcheck="false" autocomplete="off" data-placeholder="Paste a redacted excerpt…" placeholder="粘贴脱敏文本…" rows="7"></textarea>
+<label for="avoid" data-en="Names to flag, separated by commas">需要排查的旧校名、项目或人名，用逗号分隔</label>
+<input id="avoid" type="text" spellcheck="false" autocomplete="off" placeholder="Old University, Prof. Example">
+</div>
+<div class="results"><div class="counts"><div><strong id="words">0</strong><span data-en="Words by spaces">空白分词</span></div><div><strong id="chars">0</strong><span data-en="Chars incl. spaces">字符含空白</span></div></div>
+<label for="limit" data-en="Optional word limit">英文词数上限（可选）</label>
+<input type="number" min="1" step="1" id="limit" placeholder="500" autocomplete="off">
+<ul id="alerts" aria-live="polite"></ul>
+<p class="small" data-en="Only checks common placeholders, entered names and length. Verify results and counts in the official portal.">仅检查常见占位符、指定名称和长度，命中项需人工判断。最终计数以网申系统为准。</p>
+</div></div>
+</section>
+<footer><div><strong data-en="Caught a weak claim?">改掉了一句经不起追问的话？</strong>
+<p class="small" data-en="Star the project or contribute a fictional counterexample.">欢迎给项目点 Star，或贡献一个虚构反例。</p></div>
+<div class="actions"><a id="repoLink" class="primary" href="https://github.com/xyirabbitcc/study-abroad-skill">☆ Star on GitHub</a><a class="under" href="https://github.com/xyirabbitcc/study-abroad-skill/issues/new/choose" data-en="Give feedback">反馈建议</a></div></footer>
+</main>
+<noscript>请开启 JavaScript 或访问 GitHub。<a href="https://github.com/xyirabbitcc/study-abroad-skill/blob/main/examples/prompts.md">Open the prompts on GitHub</a>.</noscript>
+</body>
+</html>
