@@ -19,8 +19,10 @@ const cases = [
 ];
 
 const byId = id => document.getElementById(id);
-const english = new URLSearchParams(location.search).get("lang") === "en";
-const lang = Number(english);
+const params = new URLSearchParams(location.search);
+let english = params.get("lang") === "en";
+let lang = Number(english);
+let currentCase = 0;
 const txt = (zh, en) => english ? en : zh;
 const list = byId("select");
 const draft = byId("draft");
@@ -28,23 +30,43 @@ const avoid = byId("avoid");
 const limit = byId("limit");
 const reveal = byId("reveal");
 const feedback = byId("feedback");
-const baseUrl = "https://xyirabbitcc.github.io/study-abroad-skill/" + (english ? "?lang=en" : "");
-if (english) {
-  document.documentElement.lang = "en";
-  document.title = "Study Abroad Skill · Graduate applications";
-  document.querySelectorAll("[data-en]").forEach(element => element.textContent = element.dataset.en);
-  draft.placeholder = draft.dataset.placeholder;
-  byId("repoLink").href += "/blob/main/README.en.md";
+const parallel = byId("parallel");
+parallel.checked = params.get("parallel") === "1";
+const labels = Array.from(document.querySelectorAll("[data-en]"), el => [el, el.textContent]);
+const zhTitle = document.title;
+const zhPlaceholder = draft.placeholder;
+const repo = byId("repoLink").href;
+const baseUrl = "https://xyirabbitcc.github.io/study-abroad-skill/";
+const parallelInstruction = [
+  "请按要点给出中英对照回答，每项先中文后英文。两版的数字、个人分工和成果状态须一致。按项目规则允许的范围提供帮助，提交正文与评语分开。",
+  "Pair each point in English with its Chinese equivalent. Keep numbers, individual roles and publication status consistent. Respect the program’s assistance rules. Keep submission text separate from feedback."
+];
+
+function urlFor(url) {
+  const target = new URL(url);
+  if (english) target.searchParams.set("lang","en");
+  else target.searchParams.delete("lang");
+  if (parallel.checked) target.searchParams.set("parallel","1");
+  else target.searchParams.delete("parallel");
+  return target;
 }
-byId("language").onclick = () => {
-  const dest = new URL(location.href);
-  if (english) dest.searchParams.delete("lang");
-  else dest.searchParams.set("lang", "en");
-  if (draft.value || avoid.value || limit.value) {
-    if (!confirm(txt("切换语言将清空本页文书查错输入，继续吗？","Switching language clears your draft check. Continue?"))) return;
-  }
-  location.href = dest.href;
-};
+
+function updateUrl() {
+  // Never include draft text, flags or limits in the shared address.
+  const dest = urlFor(location.href);
+  try { history.replaceState(null, "", dest.href); } catch (_) { /* Local file URLs may restrict replacement. */ }
+}
+
+function translatePage() {
+  document.documentElement.lang = txt("zh-Hans","en");
+  document.title = txt(zhTitle,"Study Abroad Skill · Graduate applications");
+  for (const [el, zh] of labels) el.textContent = txt(zh,el.dataset.en);
+  byId("language").lang = txt("en","zh-Hans");
+  byId("tabs").setAttribute("aria-label",txt("案例","Cases"));
+  draft.placeholder = txt(zhPlaceholder,draft.dataset.placeholder);
+  byId("repoLink").href = txt(repo,repo + "/blob/main/README.en.md");
+}
+translatePage();
 
 function expand(open) {
   reveal.setAttribute("aria-expanded", String(open));
@@ -52,6 +74,7 @@ function expand(open) {
   reveal.textContent = open ? txt("收起修改 −","Hide revision −") : txt("查看修改 ＋","Show the revision ＋");
 }
 function showCase(n) {
+  currentCase = n;
   const [claim,fact,ask,better,why] = cases[n];
   byId("claim").textContent = claim;
   byId("fact").textContent = fact[lang];
@@ -70,7 +93,8 @@ function setPrompt(index) {
   list.value = item[0];
   byId("number").textContent = String(index+1).padStart(2,"0") + " / " + prompts.length;
   byId("task").textContent = item[lang+1];
-  byId("prompt").textContent = guidance[lang] + (english ? " " : "") + item[lang+3];
+  byId("prompt").textContent = guidance[lang] + (english ? " " : "") + item[lang+3] +
+    (parallel.checked ? "\n\n" + parallelInstruction[lang] : "");
   feedback.textContent = "";
   document.querySelectorAll("#picks button").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.key === item[0])));
 }
@@ -115,7 +139,7 @@ async function copy(value,isLink) {
   }
 }
 byId("copy").onclick = () => copy(byId("prompt").textContent,false);
-byId("link").onclick = () => copy(baseUrl + "#" + list.value,true);
+byId("link").onclick = () => copy(urlFor(baseUrl).href + "#" + list.value,true);
 
 const placeholder = /\b(?:TODO|FIXME|TBD|XXX+|INSERT HERE)\b|待(?:核实|补充|填写|替换|确认|填入)|\{\{[^{}\n]{1,100}\}\}|\[\[[^\]\n]{1,100}\]\]|(?:\[|【|<)(?:待|请填|学校|校名|导师|专业|姓名|项目名|日期|机构|院校|insert|your\b|program(?:me)?\b|university\b|school\b|college\b|lab\b|prof(?:essor)?\b|name\b|department\b|faculty\b|date\b|city\b|X+\b)[^\]】>\n]{0,90}(?:\]|】|>)/i;
 function normalized(value) {
@@ -169,3 +193,26 @@ byId("clear").onclick = () => {
   draft.focus();
 };
 check();
+
+parallel.onchange = () => {
+  setPrompt(list.selectedIndex);
+  updateUrl();
+};
+
+byId("language").onclick = () => {
+  const index = list.selectedIndex;
+  const expanded = !byId("revision").hidden;
+  english = !english;
+  lang = Number(english);
+  translatePage();
+  const chips = document.querySelectorAll("#picks button");
+  prompts.forEach((item,i) => {
+    list.options[i].textContent = item[lang + 1];
+    chips[i].textContent = item[lang + 1];
+  });
+  showCase(currentCase);
+  expand(expanded);
+  setPrompt(index);
+  check();
+  updateUrl();
+};

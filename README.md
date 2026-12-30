@@ -2,7 +2,7 @@
 
 **团队访谈了 30 个人，导师问你亲自做了什么。你的 CV 经得起这句追问吗？**
 
-一个面向留学申请的开源 Agent Skill。让 Codex 或 Claude Code 从博导视角联审研究计划（RP）和学术简历（CV），也能从选校、套磁、文书一路跟到奖学金、网申、面试和入学。
+一个支持中英文的留学申请开源 Agent Skill。让 Codex 或 Claude Code 从博导视角联审研究计划（RP）和学术简历（CV），也能从选校、套磁、文书一路跟到奖学金、网申、面试和入学。
 
 **[在线试用，无需安装](https://xyirabbitcc.github.io/study-abroad-skill/)**　·　[English](README.en.md)　·　[14 个双语提示词](examples/prompts.md)　·　[查看 SKILL.md](skills/study-abroad/SKILL.md)　·　[MIT](LICENSE)
 
@@ -19,6 +19,18 @@
 | 访谈没拿到复用许可怎么办？ | 先用公开档案评估覆盖范围，明确哪些结论仍需取得访谈授权。 |
 
 [打开完整虚构案例](examples/supervisor-review.md) · [试试改变一条事实](examples/supervisor-review.md#自测--try-a-counterexample) · [复制联审提示词](https://xyirabbitcc.github.io/study-abroad-skill/#pi)
+
+## 用一种语言，或让两种语言各做一件事
+
+同一个 [SKILL.md](skills/study-abroad/SKILL.md) 包含中文和英文入口。13 份指南、申请档案、项目卡和四个本地工具都支持两种语言。默认按你的提问语言讨论，按项目要求写文书。
+
+| 你可以直接说 | 会得到什么 |
+|---|---|
+| 用中文点评 RP，给我一份干净的英文修改稿 | 中文问题清单与独立的英文稿 |
+| Review my academic CV in English. Keep all publication statuses unchanged. | 英文反馈与逐项事实核对 |
+| 把这段科研经历做成中英对照，逐条核对个人贡献 | 两种语言对齐的经历条目，保留分工、数字和成果状态 |
+
+[中文操作指南](skills/study-abroad/references/workspace.md) · [English guide](skills/study-abroad/references/en/workspace.md) · [中英评审示例](examples/supervisor-review.md#parallel) · [直接复制双语联审提示词](https://xyirabbitcc.github.io/study-abroad-skill/?parallel=1#pi)
 
 ## 选一种用法
 
@@ -55,7 +67,7 @@ $study-abroad 模拟目标导师，先分别读我的 RP 和 CV，再把每个�
 
 ## 不调用模型也能做的检查
 
-[四个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。
+[四个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。检查工具默认显示中文，可加 `--lang en` 查看英文报告。新建档案时可选 `--lang zh` 或 `--lang en`，后续命令会自动识别原档案。
 
 ```bash
 python3 skills/study-abroad/scripts/check_text.py sop.txt --words 500 --avoid "Old University"

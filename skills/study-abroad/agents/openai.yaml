@@ -1,4 +1,4 @@
 interface:
-  display_name: "留学申请全流程"
-  short_description: "从博导视角复审研究计划和学术简历，跟进选校、套磁、面试、奖学金、网申和入学"
-  default_prompt: "用 $study-abroad 从我的已有材料接着做，优先处理最近截止的申请，并核对研究计划和学术简历能否相互支持。"
+  display_name: "Study Abroad · 留学申请"
+  short_description: "Review RP & CV, plan admissions · 博导联审、选校与申请全流程"
+  default_prompt: "Use $study-abroad to review my RP and CV in my preferred language and identify the next deadline. 用我选择的语言联审研究计划与学术简历，并核对最近的申请节点。"

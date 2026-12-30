@@ -104,7 +104,7 @@ class Distribution(unittest.TestCase):
             for item in row[1:]:
                 self.assertIn(item, text)
         for f in [ROOT / "README.md", ROOT / "README.en.md", ROOT / "examples/prompts.md"]:
-            fragments = re.findall(r"study-abroad-skill/(?:\?lang=en)?#([\w-]+)", f.read_text(encoding="utf-8"))
+            fragments = re.findall(r"study-abroad-skill/(?:\?(?:lang=en(?:&parallel=1)?|parallel=1))?#([\w-]+)", f.read_text(encoding="utf-8"))
             self.assertTrue(set(fragments) <= ids | {"check", "library"})
 
     def test_local_checker(self):
