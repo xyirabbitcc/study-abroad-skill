@@ -1,6 +1,6 @@
 # Study Abroad Skill · 博士申请与留学文书助手
 
-**团队访谈了 30 人。CV 上写了 Led 30 interviews，导师问你亲自主持了哪几场。你准备怎么答？**
+**团队访谈了 30 人。CV 上写了 “Led 30 interviews”，导师问你亲自主持了哪几场。你准备怎么答？**
 
 Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。它模拟博导分别阅读研究计划（RP）和学术简历（CV），把每个研究目标对回你做过的事，标出证据缺口，再出三道面试追问。
 
@@ -8,7 +8,9 @@ Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。�
 
 自测无需注册、安装或上传任何文书。准备硕士申请、博士申请或交流项目，也可以从[选校与套磁](https://xyirabbitcc.github.io/study-abroad-skill/#shortlist)、[个人陈述 SOP / PS](https://xyirabbitcc.github.io/study-abroad-skill/#sop)、[奖学金](https://xyirabbitcc.github.io/study-abroad-skill/#funding)或[模拟面试](https://xyirabbitcc.github.io/study-abroad-skill/#interview)开始。
 
-**PhD application & graduate admissions** · [Try the supervisor quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md) · [MIT](LICENSE)
+**PhD application & graduate admissions** · Match each aim in your research proposal to evidence in your academic CV. Practice the questions a potential supervisor might ask.
+
+[Try the supervisor quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md) · [MIT](LICENSE)
 
 [![虚构 CV 示例。将主持 30 场访谈改为招募 6 名参与者并查档核对日期。](assets/review.svg)](https://xyirabbitcc.github.io/study-abroad-skill/quiz/)
 
