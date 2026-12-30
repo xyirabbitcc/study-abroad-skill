@@ -3,10 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="模拟博导联审研究计划与学术简历，试用 14 组中英文留学申请提示词，本地检查字数、占位符和串校名。An open-source PhD and graduate application skill.">
+<link rel="sitemap" type="application/xml" href="https://xyirabbitcc.github.io/study-abroad-skill/sitemap.xml">
 <meta name="theme-color" content="#f8f7f1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-<title>Study Abroad Skill · 留学申请助手</title>
+<title>博士申请与留学文书助手｜研究计划 RP、学术简历 CV 联审 · Study Abroad Skill</title>
+<meta name="description" content="模拟博导联审 RP 与 CV，找出缺乏证据的贡献，准备面试追问。免费试三道博士申请题，复制 14 组双语提示词，练习套磁、SOP、奖学金与留学网申。支持 Codex 和 Claude Code。">
+<link rel="canonical" href="https://xyirabbitcc.github.io/study-abroad-skill/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xyirabbitcc.github.io/study-abroad-skill/">
+<link rel="alternate" hreflang="en" href="https://xyirabbitcc.github.io/study-abroad-skill/en/">
+<link rel="alternate" hreflang="x-default" href="https://xyirabbitcc.github.io/study-abroad-skill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Study Abroad Skill">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="博士申请与留学文书助手｜研究计划 RP、学术简历 CV 联审 · Study Abroad Skill">
+<meta property="og:description" content="模拟博导联审 RP 与 CV，找出缺乏证据的贡献，准备面试追问。免费试三道博士申请题，复制 14 组双语提示词，练习套磁、SOP、奖学金与留学网申。支持 Codex 和 Claude Code。">
+<meta property="og:url" content="https://xyirabbitcc.github.io/study-abroad-skill/">
+<meta property="og:image" content="https://xyirabbitcc.github.io/study-abroad-skill/preview-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="博士申请三题自测，核对个人贡献、研究证据和论文状态。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xyirabbitcc.github.io/study-abroad-skill/preview-zh.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230b584f' rx='9'/%3E%3Cpath d='M5 19L34 7 25 34 18 23 5 19ZM18 23L34 7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script defer src="prompts.js"></script>
@@ -23,19 +40,21 @@
 <main class="wrap" id="top">
 <section class="hero">
 <div class="intro">
-<div class="kicker">01 &nbsp; / &nbsp; SUPERVISOR REVIEW</div>
+<div class="kicker">PHD APPLICATION &nbsp; / &nbsp; 01</div>
 <h1 data-en="Your team interviewed 30 people.">团队访谈了 30 人，</h1>
 <p class="accent" data-en="What did you do?">你亲自做了什么？</p>
-<p class="sub" data-en="Try a supervisor’s follow-up question. Then take a prompt to your own assistant to review a proposal, a CV or an application.">先看导师会怎么追问，再用 14 组双语提示词，和自己的 AI 助手一起打磨研究计划、简历和申请文书。</p>
-<div class="actions"><a class="primary" href="#pi" data-en="Try a paired review ↓">试试 RP 与 CV 联审 ↓</a><a class="under" href="#check" data-en="Check a draft">本地查错</a></div>
+<p class="sub" data-en="Review your research proposal and academic CV together. Try three questions, then take one of 14 bilingual prompts to Codex, Claude Code or your assistant.">模拟博导联审研究计划（RP）和学术简历（CV）。先答三道虚构题，再用 14 组双语提示词准备博士申请、套磁和面试。</p>
+<div class="actions"><a id="quizLink" class="primary" href="quiz/" data-en="Try the 3-question quiz →">做 3 道自测题 →</a><a class="under" href="#pi" data-en="Get the RP + CV prompt ↓">复制 RP + CV 提示词 ↓</a></div>
+<p class="small" data-en="No upload or sign-in. Use the draft checker in this tab.">自测免登录、免上传。文书查错在浏览器内完成。</p>
+<a class="under" href="#check" data-en="Check a draft locally ↓">试试文书查错 ↓</a>
 </div>
 <div class="casewrap">
 <div class="case">
 <div class="row"><div id="tabs" class="switch" role="group" aria-label="案例"><button data-case="0" aria-pressed="true">CV</button><button data-case="1" aria-pressed="false">RP</button><button data-case="2" aria-pressed="false" data-en="Email">套磁信</button></div><span class="small" data-en="Fictional case">虚构案例</span></div>
 <div aria-live="polite">
 <p class="claim" lang="en"><mark id="claim">Led 30 interviews.</mark></p>
-<p id="fact"></p>
-<div class="note"><b data-en="Supervisor’s question">导师追问</b><p id="ask"></p></div>
+<p id="fact">团队采访了 30 人。你招募了其中 6 人，并查档核对日期。访谈由另外两位研究者完成。</p>
+<div class="note"><b data-en="Supervisor’s question">导师追问</b><p id="ask">你主持了哪一场？哪项工作能说明你的研究判断？</p></div>
 <button id="reveal" aria-expanded="false" aria-controls="revision" class="textbtn" data-en="Show the revision ＋">查看修改 ＋</button>
 <div id="revision" hidden><p lang="en" id="better"></p><p id="why" class="small"></p></div>
 </div></div></div>

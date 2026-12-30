@@ -1,9 +1,9 @@
 ---
 name: study-abroad
-description: "Bilingual study abroad and graduate admissions assistant. Use for undergraduate, master’s, PhD, MPhil, exchange, summer research and fellowship applications. Review research proposals and academic CVs from a supervisor’s perspective. Plan shortlists, faculty outreach, statements, references, interviews, funding, portals and enrollment. 留学申请全流程，覆盖选校、套磁、文书、网申、奖学金、面试和入学，尤其适合博导视角联审 RP 与学术 CV、面谈后复审和跨材料事实核对。支持中文、英文及双语对照。"
+description: "Review a research proposal (RP) and academic CV together for PhD applications. Flag unsupported claims, separate personal contributions from team results, and rehearse supervisor interviews. Use for graduate admissions, shortlisting, faculty outreach, SOP/PS, funding and submission checks. 中英双语留学申请助手。适合博士申请、硕士申请、本科、交换、暑研与奖学金申请。模拟博导联审研究计划和学术简历，核对论文状态、准备面试追问，支持选校、套磁、文书、网申到入学。"
 ---
 
-# Study Abroad · 留学申请全流程
+# Study Abroad · PhD & Graduate Applications · 留学申请全流程
 
 [中文](#中文) · [English](#english)
 

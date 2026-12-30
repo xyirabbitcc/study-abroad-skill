@@ -1,4 +1,4 @@
 interface:
-  display_name: "Study Abroad · 留学申请"
-  short_description: "Review RP & CV, plan admissions · 博导联审、选校与申请全流程"
-  default_prompt: "Use $study-abroad to review my RP and CV in my preferred language and identify the next deadline. 用我选择的语言联审研究计划与学术简历，并核对最近的申请节点。"
+  display_name: "Study Abroad · 留学与博士申请"
+  short_description: "PhD applications, RP & CV review · 模拟博导联审研究计划与简历"
+  default_prompt: "Use $study-abroad to compare my proposal with my academic CV, flag unsupported claims and ask three interview questions. 模拟博导联审我的 RP 和 CV，指出证据缺口，给出三道面试追问。"

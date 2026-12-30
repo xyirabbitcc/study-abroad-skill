@@ -1,12 +1,16 @@
-# Study Abroad Skill · 留学申请助手
+# Study Abroad Skill · 博士申请与留学文书助手
 
-**团队访谈了 30 个人，导师问你亲自做了什么。你的 CV 经得起这句追问吗？**
+**团队访谈了 30 人。CV 上写了 Led 30 interviews，导师问你亲自主持了哪几场。你准备怎么答？**
 
-一个支持中英文的留学申请开源 Agent Skill。让 Codex 或 Claude Code 从博导视角联审研究计划（RP）和学术简历（CV），也能从选校、套磁、文书一路跟到奖学金、网申、面试和入学。
+Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。它模拟博导分别阅读研究计划（RP）和学术简历（CV），把每个研究目标对回你做过的事，标出证据缺口，再出三道面试追问。
 
-**[在线试用，无需安装](https://xyirabbitcc.github.io/study-abroad-skill/)**　·　[English](README.en.md)　·　[14 个双语提示词](examples/prompts.md)　·　[查看 SKILL.md](skills/study-abroad/SKILL.md)　·　[MIT](LICENSE)
+**[做 3 道自测题](https://xyirabbitcc.github.io/study-abroad-skill/quiz/)** · [复制 RP + CV 联审提示词](https://xyirabbitcc.github.io/study-abroad-skill/#pi) · [本地查错](https://xyirabbitcc.github.io/study-abroad-skill/#check) · [English](README.en.md)
 
-[![虚构 CV 示例。将主持 30 场访谈改为招募 6 名参与者并查档核对日期。](assets/review.svg)](examples/supervisor-review.md)
+自测无需注册、安装或上传任何文书。准备硕士申请、博士申请或交流项目，也可以从[选校与套磁](https://xyirabbitcc.github.io/study-abroad-skill/#shortlist)、[个人陈述 SOP / PS](https://xyirabbitcc.github.io/study-abroad-skill/#sop)、[奖学金](https://xyirabbitcc.github.io/study-abroad-skill/#funding)或[模拟面试](https://xyirabbitcc.github.io/study-abroad-skill/#interview)开始。
+
+**PhD application & graduate admissions** · [Try the supervisor quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md) · [MIT](LICENSE)
+
+[![虚构 CV 示例。将主持 30 场访谈改为招募 6 名参与者并查档核对日期。](assets/review.svg)](https://xyirabbitcc.github.io/study-abroad-skill/quiz/)
 
 ## 先试一次博导联审
 
@@ -36,7 +40,7 @@
 
 **想先体验**　打开[在线练习](https://xyirabbitcc.github.io/study-abroad-skill/)，看导师如何追问，复制提示词到自己常用的助手。页面还可以[本地检查字数、占位符和串校名](https://xyirabbitcc.github.io/study-abroad-skill/#check)。网页提供预设案例与规则检查，实际 AI 评审在你选择的助手中完成。
 
-**想使用完整 Skill**　可在自己的项目目录里通过 [Skills CLI](https://github.com/vercel-labs/skills) 选择目标工具。
+**在 Codex 或 Claude Code 中安装**　可在自己的项目目录里通过 [Skills CLI](https://github.com/vercel-labs/skills) 选择目标工具。
 
 ```bash
 npx skills add xyirabbitcc/study-abroad-skill --skill study-abroad
@@ -79,6 +83,8 @@ python3 skills/study-abroad/scripts/review_materials.py academic.docx --base ori
 
 工具检查可定位的文字、编号与已记录状态，事实、引文含义和提交结果需回原件确认。资料请留在仓库外。网页检查在浏览器内运行。复制到其他 AI 工具的内容遵循对应服务的数据规则。使用前核实各项目对 AI、修改和独立完成的要求，申请人负责最终材料与声明。
 
-## 一起改进
+## 收藏或分享给申请搭子
+
+把[这三道自测题](https://xyirabbitcc.github.io/study-abroad-skill/quiz/)发给同伴，分别选答案，再问对方一句“哪条证据能让你改主意？”分享链接不含成绩和作答记录。
 
 如果它帮你发现了一句经不起追问的话，欢迎点 **Star** 收藏。也欢迎[用虚构材料提一个 Issue](https://github.com/xyirabbitcc/study-abroad-skill/issues/new/choose)，告诉我们导师还会怎么追问。[贡献方式](CONTRIBUTING.md) · [MIT 许可](LICENSE)

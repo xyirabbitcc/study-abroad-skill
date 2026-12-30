@@ -1,12 +1,16 @@
-# Study Abroad Skill
+# Study Abroad Skill · PhD applications and graduate admissions
 
-**Your team interviewed 30 people. Which part did you do yourself?**
+**Your team interviewed 30 people. Which interviews did you lead?**
 
-An open-source, bilingual Agent Skill for graduate and PhD applications. Review a research proposal and an academic CV from a potential supervisor’s perspective, then carry the same evidence into outreach, statements, interviews, scholarships and submission checks.
+Use this bilingual Agent Skill for **Codex and Claude Code** to read your research proposal (RP) and academic CV through a potential supervisor’s eyes. Match each proposed aim to evidence in your CV, flag claims you cannot yet support, and practice three interview questions.
 
-**[Try it in English](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en)** · [中文](README.md) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md#english) · [MIT](LICENSE)
+**[Take the 3-question quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/)** · [Get the joint review prompt](https://xyirabbitcc.github.io/study-abroad-skill/en/#pi) · [Check a draft](https://xyirabbitcc.github.io/study-abroad-skill/en/#check) · [中文](README.md)
 
-[![A fictional CV review showing how feedback can make an applicant’s contribution precise.](assets/review.svg)](examples/supervisor-review.md#english)
+The quiz works without an account, installation or file upload. For a master’s or PhD application, jump straight to [finding a supervisor](https://xyirabbitcc.github.io/study-abroad-skill/en/#shortlist), [faculty outreach](https://xyirabbitcc.github.io/study-abroad-skill/en/#mail), [statement of purpose](https://xyirabbitcc.github.io/study-abroad-skill/en/#sop), [scholarships](https://xyirabbitcc.github.io/study-abroad-skill/en/#funding) or [mock interviews](https://xyirabbitcc.github.io/study-abroad-skill/en/#interview).
+
+[14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md#english) · [MIT](LICENSE)
+
+[![A fictional CV review showing how feedback can make an applicant’s contribution precise.](assets/review.svg)](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/)
 
 ## Try a case without sharing your files
 
@@ -16,9 +20,9 @@ In this [fictional case](examples/supervisor-review.md#english), two other resea
 - **Proposal.** Could the date of an announcement differ from the last day of trading? Check event definitions before treating one source as ground truth.
 - **Interview.** Which question could you still answer if permission to reuse interviews fell through?
 
-[Try the paired review prompt](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#pi) or [check a draft locally](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#check). The page uses scripted examples and browser-based checks. Run the reasoning prompts with your own assistant.
+[Try the paired review prompt](https://xyirabbitcc.github.io/study-abroad-skill/en/#pi) or [check a draft locally](https://xyirabbitcc.github.io/study-abroad-skill/en/#check). The page uses scripted examples and browser-based checks. Run the reasoning prompts with your own assistant.
 
-## Use the full skill
+## Install with Codex or Claude Code
 
 From your project directory, choose your agent in the [Skills CLI](https://github.com/vercel-labs/skills).
 
@@ -56,7 +60,7 @@ Start with the [supervisor review](skills/study-abroad/references/en/supervisor-
 
 ## Pick an entry point
 
-[Planning](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#plan) · [Shortlist](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#shortlist) · [Outreach](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#mail) · [CV](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#cv) · [Proposal](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#rp) · [Statements](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#sop) · [Referees](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#letters) · [Funding](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#funding) · [Interview](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#interview) · [Follow-up](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#followup) · [Submission](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#submit) · [Offers](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#offer) · [Enrollment](https://xyirabbitcc.github.io/study-abroad-skill/?lang=en#arrival)
+[Planning](https://xyirabbitcc.github.io/study-abroad-skill/en/#plan) · [Shortlist](https://xyirabbitcc.github.io/study-abroad-skill/en/#shortlist) · [Outreach](https://xyirabbitcc.github.io/study-abroad-skill/en/#mail) · [CV](https://xyirabbitcc.github.io/study-abroad-skill/en/#cv) · [Proposal](https://xyirabbitcc.github.io/study-abroad-skill/en/#rp) · [Statements](https://xyirabbitcc.github.io/study-abroad-skill/en/#sop) · [Referees](https://xyirabbitcc.github.io/study-abroad-skill/en/#letters) · [Funding](https://xyirabbitcc.github.io/study-abroad-skill/en/#funding) · [Interview](https://xyirabbitcc.github.io/study-abroad-skill/en/#interview) · [Follow-up](https://xyirabbitcc.github.io/study-abroad-skill/en/#followup) · [Submission](https://xyirabbitcc.github.io/study-abroad-skill/en/#submit) · [Offers](https://xyirabbitcc.github.io/study-abroad-skill/en/#offer) · [Enrollment](https://xyirabbitcc.github.io/study-abroad-skill/en/#arrival)
 
 ## Local checks
 
@@ -72,5 +76,9 @@ python3 skills/study-abroad/scripts/casebook.py --lang en init ../private-applic
 The checkers use `--lang en` for English reports and `--lang zh` for Chinese. The [tracker](skills/study-abroad/references/en/workspace.md) remembers the workspace language. Omit the flag when resuming an existing application. To use an English record layout, pass `--lang en` when creating it.
 
 Text and citation checks flag items for review. Verify meaning, facts, deadlines and receipts against sources. Keep private records outside this public repository. The checker runs in your browser. Anything you choose to send to an AI service is subject to its own data practices. Follow each program’s rules for AI assistance and independent work.
+
+## Share the challenge
+
+Send a friend the [three fictional cases](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/). Compare answers and ask each other what evidence would change your mind. The link contains no answers or scores.
 
 If this helped you catch a weak claim, **star the repository** or [share a fictional counterexample](https://github.com/xyirabbitcc/study-abroad-skill/issues/new/choose). [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

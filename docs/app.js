@@ -20,7 +20,8 @@ const cases = [
 
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-let english = params.get("lang") === "en";
+const sourceEnglish = document.documentElement.lang === "en";
+let english = params.has("lang") ? params.get("lang") === "en" : sourceEnglish;
 let lang = Number(english);
 let currentCase = 0;
 const txt = (zh, en) => english ? en : zh;
@@ -32,9 +33,9 @@ const reveal = byId("reveal");
 const feedback = byId("feedback");
 const parallel = byId("parallel");
 parallel.checked = params.get("parallel") === "1";
-const labels = Array.from(document.querySelectorAll("[data-en]"), el => [el, el.textContent]);
-const zhTitle = document.title;
-const zhPlaceholder = draft.placeholder;
+const labels = Array.from(document.querySelectorAll("[data-en]"), el => [el, el.dataset.zh || el.textContent]);
+const zhTitle = sourceEnglish ? "博士申请与留学文书助手｜研究计划 RP、学术简历 CV 联审 · Study Abroad Skill" : document.title;
+const zhPlaceholder = draft.dataset.zhPlaceholder || draft.placeholder;
 const repo = byId("repoLink").href;
 const baseUrl = "https://xyirabbitcc.github.io/study-abroad-skill/";
 const parallelInstruction = [
@@ -54,12 +55,14 @@ function urlFor(url) {
 function updateUrl() {
   // Never include draft text, flags or limits in the shared address.
   const dest = urlFor(location.href);
+  if (sourceEnglish && !english) dest.searchParams.set("lang","zh");
   try { history.replaceState(null, "", dest.href); } catch (_) { /* Local file URLs may restrict replacement. */ }
 }
 
 function translatePage() {
   document.documentElement.lang = txt("zh-Hans","en");
-  document.title = txt(zhTitle,"Study Abroad Skill · Graduate applications");
+  document.title = txt(zhTitle,"PhD Application Skill | Research Proposal and Academic CV Review");
+  byId("quizLink").href = (sourceEnglish ? "../" : "") + txt("quiz/","quiz/en/");
   for (const [el, zh] of labels) el.textContent = txt(zh,el.dataset.en);
   byId("language").lang = txt("en","zh-Hans");
   byId("tabs").setAttribute("aria-label",txt("案例","Cases"));

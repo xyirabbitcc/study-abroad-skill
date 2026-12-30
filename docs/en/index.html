@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="sitemap" type="application/xml" href="https://xyirabbitcc.github.io/study-abroad-skill/sitemap.xml">
+<meta name="theme-color" content="#f8f7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>PhD Application Skill | Research Proposal and Academic CV Review</title>
+<meta name="description" content="Review a PhD research proposal and academic CV with Codex or Claude Code. Try a supervisor quiz, 14 bilingual prompts and a local draft checker for graduate applications.">
+<link rel="canonical" href="https://xyirabbitcc.github.io/study-abroad-skill/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xyirabbitcc.github.io/study-abroad-skill/">
+<link rel="alternate" hreflang="en" href="https://xyirabbitcc.github.io/study-abroad-skill/en/">
+<link rel="alternate" hreflang="x-default" href="https://xyirabbitcc.github.io/study-abroad-skill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Study Abroad Skill">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PhD Application Skill | Research Proposal and Academic CV Review">
+<meta property="og:description" content="Review a PhD research proposal and academic CV with Codex or Claude Code. Try a supervisor quiz, 14 bilingual prompts and a local draft checker for graduate applications.">
+<meta property="og:url" content="https://xyirabbitcc.github.io/study-abroad-skill/en/">
+<meta property="og:image" content="https://xyirabbitcc.github.io/study-abroad-skill/preview-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Take a three-question PhD application quiz on contributions, evidence and publication status.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xyirabbitcc.github.io/study-abroad-skill/preview-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230b584f' rx='9'/%3E%3Cpath d='M5 19L34 7 25 34 18 23 5 19ZM18 23L34 7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../prompts.js"></script>
+<script defer src="../app.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="#top" class="brand"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><rect width="40" height="40" fill="#0b584f" rx="9"/><path d="M6 19L33 8 25 33 18 23 6 19ZM18 23L33 8" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>Study Abroad<span>Skill</span></a>
+<a class="navlink" href="#library" data-en="Prompts" data-zh="提示词">Prompts</a>
+<a class="navlink" href="#check" data-en="Draft check" data-zh="查错">Draft check</a>
+<button id="language" class="bare" lang="zh-Hans" data-en="中文" data-zh="English">中文</button>
+<a class="star" href="https://github.com/xyirabbitcc/study-abroad-skill"><span aria-hidden="true">☆</span> GitHub</a>
+</nav></header>
+<main class="wrap" id="top">
+<section class="hero">
+<div class="intro">
+<div class="kicker">PHD APPLICATION &nbsp; / &nbsp; 01</div>
+<h1 data-en="Your team interviewed 30 people." data-zh="团队访谈了 30 人，">Your team interviewed 30 people.</h1>
+<p class="accent" data-en="What did you do?" data-zh="你亲自做了什么？">What did you do?</p>
+<p class="sub" data-en="Review your research proposal and academic CV together. Try three questions, then take one of 14 bilingual prompts to Codex, Claude Code or your assistant." data-zh="模拟博导联审研究计划（RP）和学术简历（CV）。先答三道虚构题，再用 14 组双语提示词准备博士申请、套磁和面试。">Review your research proposal and academic CV together. Try three questions, then take one of 14 bilingual prompts to Codex, Claude Code or your assistant.</p>
+<div class="actions"><a id="quizLink" class="primary" href="../quiz/en/" data-en="Try the 3-question quiz →" data-zh="做 3 道自测题 →">Try the 3-question quiz →</a><a class="under" href="#pi" data-en="Get the RP + CV prompt ↓" data-zh="复制 RP + CV 提示词 ↓">Get the RP + CV prompt ↓</a></div>
+<p class="small" data-en="No upload or sign-in. Use the draft checker in this tab." data-zh="自测免登录、免上传。文书查错在浏览器内完成。">No upload or sign-in. Use the draft checker in this tab.</p>
+<a class="under" href="#check" data-en="Check a draft locally ↓" data-zh="试试文书查错 ↓">Check a draft locally ↓</a>
+</div>
+<div class="casewrap">
+<div class="case">
+<div class="row"><div id="tabs" class="switch" role="group" aria-label="Cases"><button data-case="0" aria-pressed="true">CV</button><button data-case="1" aria-pressed="false">RP</button><button data-case="2" aria-pressed="false" data-en="Email" data-zh="套磁信">Email</button></div><span class="small" data-en="Fictional case" data-zh="虚构案例">Fictional case</span></div>
+<div aria-live="polite">
+<p class="claim" lang="en"><mark id="claim">Led 30 interviews.</mark></p>
+<p id="fact">Your team interviewed 30 people. You recruited six and checked dates in an archive. Two other researchers conducted the interviews.</p>
+<div class="note"><b data-en="Supervisor’s question" data-zh="导师追问">Supervisor’s question</b><p id="ask">Which interviews did you lead? What shows your research judgment?</p></div>
+<button id="reveal" aria-expanded="false" aria-controls="revision" class="textbtn" data-en="Show the revision ＋" data-zh="查看修改 ＋">Show the revision ＋</button>
+<div id="revision" hidden><p lang="en" id="better"></p><p id="why" class="small"></p></div>
+</div></div></div>
+</section>
+<section id="library">
+<div class="kicker">02 &nbsp; / &nbsp; PROMPT LIBRARY</div>
+<div class="row headings"><h2 data-en="What are you working on?" data-zh="你申请到哪一步了？">What are you working on?</h2><span class="small" data-en="14 prompts · English & Chinese" data-zh="14 组提示词 · 中英双语">14 prompts · English & Chinese</span></div>
+<div class="tools">
+<div>
+<label for="select" data-en="Choose a task" data-zh="选择任务">Choose a task</label>
+<select id="select"></select>
+<div id="picks" class="chips"></div>
+</div>
+<article class="paper">
+<div class="row"><div id="number" class="kicker"></div><button id="link" class="bare" data-en="Copy link ↗" data-zh="复制链接 ↗">Copy link ↗</button></div>
+<h3 id="task"></h3>
+<label class="mode"><input type="checkbox" id="parallel"><span data-en="Ask for paired English and Chinese answers" data-zh="要求中英对照回答">Ask for paired English and Chinese answers</span></label>
+<p id="prompt"></p>
+<div class="actions"><button id="copy" class="primary" data-en="Copy prompt" data-zh="复制提示词">Copy prompt</button><span id="feedback" role="status"></span></div>
+</article></div>
+<p class="small tip" data-en="Paste a prompt into your assistant with permitted, redacted material. For the complete guides and scripts, get the Skill on GitHub." data-zh="复制到你常用的 AI 助手，再附上项目允许处理的脱敏材料。GitHub 上的完整 Skill 还包含分阶段指南和本地脚本。">Paste a prompt into your assistant with permitted, redacted material. For the complete guides and scripts, get the Skill on GitHub.</p>
+</section>
+<section id="check">
+<div class="kicker">03 &nbsp; / &nbsp; LOCAL DRAFT CHECK</div>
+<h2 data-en="Catch a name left in the wrong draft." data-zh="提交前，查查有没有写错学校。">Catch a name left in the wrong draft.</h2>
+<p class="hint" data-en="Runs in this tab. No model call, upload or saving by this page. Try the fictional sample first." data-zh="本页只在当前标签页按规则查错，不调用模型，不上传或保存输入。可以先用虚构样例试试。">Runs in this tab. No model call, upload or saving by this page. Try the fictional sample first.</p>
+<div class="checker">
+<div><div class="row"><label for="draft" data-en="Draft text" data-zh="文书片段">Draft text</label><div><button class="bare" id="sample" data-en="Load sample" data-zh="填入样例">Load sample</button><button class="bare" id="clear" data-en="Clear" data-zh="清空">Clear</button></div></div>
+<textarea id="draft" spellcheck="false" autocomplete="off" data-placeholder="Paste a redacted excerpt…" placeholder="Paste a redacted excerpt…" data-zh-placeholder="粘贴脱敏文本…" rows="7"></textarea>
+<label for="avoid" data-en="Names to flag, separated by commas" data-zh="需要排查的旧校名、项目或人名，用逗号分隔">Names to flag, separated by commas</label>
+<input id="avoid" type="text" spellcheck="false" autocomplete="off" placeholder="Old University, Prof. Example">
+</div>
+<div class="results"><div class="counts"><div><strong id="words">0</strong><span data-en="Words by whitespace" data-zh="空白分词">Words by whitespace</span></div><div><strong id="chars">0</strong><span data-en="Chars incl. spaces" data-zh="字符含空白">Chars incl. spaces</span></div></div>
+<label for="limit" data-en="Optional word limit" data-zh="英文词数上限（可选）">Optional word limit</label>
+<input type="number" min="1" step="1" id="limit" placeholder="500" autocomplete="off">
+<ul id="alerts" aria-live="polite"></ul>
+<p class="small" data-en="Only checks common placeholders, entered names and length. Verify results and counts in the official portal." data-zh="仅检查常见占位符、指定名称和长度，命中项需人工判断。最终计数以网申系统为准。">Only checks common placeholders, entered names and length. Verify results and counts in the official portal.</p>
+</div></div>
+</section>
+<footer><div><strong data-en="Caught a weak claim?" data-zh="改掉了一句经不起追问的话？">Caught a weak claim?</strong>
+<p class="small" data-en="Star the project or contribute a fictional counterexample." data-zh="欢迎给项目点 Star，或贡献一个虚构反例。">Star the project or contribute a fictional counterexample.</p></div>
+<div class="actions"><a id="repoLink" class="primary" href="https://github.com/xyirabbitcc/study-abroad-skill">☆ Star on GitHub</a><a class="under" href="https://github.com/xyirabbitcc/study-abroad-skill/issues/new/choose" data-en="Give feedback" data-zh="反馈建议">Give feedback</a></div></footer>
+</main>
+<noscript>Enable JavaScript for the interactive library. <a href="https://github.com/xyirabbitcc/study-abroad-skill/blob/main/examples/prompts.md">Open the prompts on GitHub</a>.</noscript>
+</body>
+</html>
