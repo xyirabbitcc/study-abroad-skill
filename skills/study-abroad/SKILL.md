@@ -1,6 +1,12 @@
 ---
 name: study-abroad
-description: "Review a research proposal (RP) and academic CV together for PhD applications. Flag unsupported claims, separate personal contributions from team results, and rehearse supervisor interviews. Use for graduate admissions, shortlisting, faculty outreach, SOP/PS, funding and submission checks. 中英双语留学申请助手。适合博士申请、硕士申请、本科、交换、暑研与奖学金申请。模拟博导联审研究计划和学术简历，核对论文状态、准备面试追问，支持选校、套磁、文书、网申到入学。"
+description: "Review a PhD research proposal (RP) and academic CV together. 中英双语留学申请助手，模拟博导联审研究计划与学术简历，核对个人贡献和论文状态，准备面试追问。Use for PhD applications and graduate admissions, from faculty outreach and SOP review to scholarships, interviews and submission checks. Also covers undergraduate, exchange and fellowship applications. 支持博士申请、硕士申请、本科、交换、暑研的选校、套磁、文书、奖学金、网申与入学。"
+license: MIT
+metadata:
+  category: "education-research"
+  languages: "en, zh-Hans"
+  tags: "phd-application, graduate-admissions, research-proposal, academic-cv, study-abroad"
+  source: "https://github.com/xyirabbitcc/study-abroad-skill"
 ---
 
 # Study Abroad · PhD & Graduate Applications · 留学申请全流程
