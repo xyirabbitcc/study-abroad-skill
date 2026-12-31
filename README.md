@@ -12,6 +12,23 @@ Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。�
 
 [Try the supervisor quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md) · [MIT](LICENSE)
 
+## 找一个最像你的难题
+
+[先看题面，答完再展开参考答案](examples/practice.md) · 认领个人贡献、倒计时 20 分钟补件、同日到账与扣款
+
+每个案例都能直接在 GitHub 阅读。先看原始记录，写下你的判断，再对照成稿。案例中的申请人、项目和数据均为虚构。
+
+| 你卡在哪一步 | 打开案例 | 可以带走什么 |
+|---|---|---|
+| 博士申请，RP 和 CV 经不起追问 | [准确率从 90% 掉到 75%，能说是数据泄漏吗？](skills/study-abroad/references/paired-case.md) | 一份 464 词英文研究构想、CV 选材、两轮追问，以及设备只够做四组时的 442 词修订版 |
+| 没有论文，想跨专业读硕士 | [从新闻学到公共项目评估](skills/study-abroad/references/masters-case.md) | 用 120 条报名记录写两条 CV 和 287 词 SOP，另用校报经历写 69 词短答，再处理推荐信未到和录取选择 |
+| 想找导师，怕写成群发信 | [导师回了 “Happy to talk”，下一步改什么？](skills/study-abroad/references/outreach-case.md) | 三种招生路径、英文初信、一页构想、面谈实录示例和会后修改 |
+| 奖学金看起来够，学费却要先交 | [少花 500 美元，为什么还差 2,400？](skills/study-abroad/references/offer-lab.md) | [可改的收支表](skills/study-abroad/assets/offer-events.csv)、补贴延迟试算和分期请求信 |
+
+**正在写自己的材料？** 复制[RP 和 CV 联审工作表](skills/study-abroad/assets/研究计划与简历工作表.md)，先填一项经历。后半部分有一个理论方向的例子，申请人用一个反例，改掉了简历里过强的结论。
+
+> 用 $study-abroad 陪我练习。先只给我博士案例的 E1–E5 和两句原稿，别给答案。我改完一句 CV 后，请像导师一样一次追问一个问题。最后再给我看参考稿，指出哪一处证据最影响判断。
+
 [![虚构 CV 示例。将主持 30 场访谈改为招募 6 名参与者并查档核对日期。](assets/review.svg)](https://xyirabbitcc.github.io/study-abroad-skill/quiz/)
 
 ## 先试一次博导联审
@@ -28,7 +45,7 @@ Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。�
 
 ## 用一种语言，或让两种语言各做一件事
 
-同一个 [SKILL.md](skills/study-abroad/SKILL.md) 包含中文和英文入口。13 份指南、申请档案、项目卡和四个本地工具都支持两种语言。默认按你的提问语言讨论，按项目要求写文书。
+同一个 [SKILL.md](skills/study-abroad/SKILL.md) 包含中文和英文入口。17 份指南与案例、三套工作表和五个本地工具都支持两种语言。默认按你的提问语言讨论，按项目要求写文书。
 
 | 你可以直接说 | 会得到什么 |
 |---|---|
@@ -73,9 +90,10 @@ $study-abroad 模拟目标导师，先分别读我的 RP 和 CV，再把每个�
 
 ## 不调用模型也能做的检查
 
-[四个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。检查工具默认显示中文，可加 `--lang en` 查看英文报告。新建档案时可选 `--lang zh` 或 `--lang en`，后续命令会自动识别原档案。
+[五个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。检查工具默认显示中文，可加 `--lang en` 查看英文报告。新建档案时可选 `--lang zh` 或 `--lang en`，后续命令会自动识别原档案。
 
 ```bash
+python3 skills/study-abroad/scripts/offer_budget.py skills/study-abroad/assets/offer-events.csv --cash USD=3500
 python3 skills/study-abroad/scripts/check_text.py sop.txt --words 500 --avoid "Old University"
 python3 skills/study-abroad/scripts/check_pair.py --rp proposal.md --cv cv.md --numeric-refs
 python3 skills/study-abroad/scripts/review_materials.py academic.docx --base original.docx --keep Publications

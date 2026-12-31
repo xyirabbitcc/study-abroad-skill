@@ -135,7 +135,7 @@ class BilingualTests(unittest.TestCase):
         self.assertNotRegex(pair + audit, CJK)
 
     def test_language_specific_help(self):
-        for name in ("casebook", "check_text", "check_pair", "review_materials"):
+        for name in ("casebook", "check_text", "check_pair", "review_materials", "offer_budget"):
             out = self.cli(name, "--lang", "en", "--help")
             self.assertNotRegex(out, CJK)
             self.assertIn("--lang", out)
@@ -146,7 +146,8 @@ class BilingualTests(unittest.TestCase):
         zh = {p.name for p in root.glob("*.md")}
         en = {p.name for p in (root / "en").glob("*.md")}
         self.assertEqual(zh, en)
-        self.assertEqual(len(zh), 13)
+        self.assertTrue({"paired-case.md", "masters-case.md", "outreach-case.md", "offer-lab.md"} <= zh)
+        self.assertEqual(len(zh), 17)
         index = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("## English", index)
         self.assertIn("## 中文", index)
@@ -157,7 +158,7 @@ class BilingualTests(unittest.TestCase):
             guide = (root / "en" / name).read_text()
             self.assertIn("(../" + name + ")", guide)
             self.assertNotRegex(guide.split("[中文指南]")[0], CJK)
-        for name in ("applicant-profile.md", "program-card.md"):
+        for name in ("applicant-profile.md", "program-card.md", "rp-cv-workbook.md"):
             self.assertNotRegex((SKILL / "assets" / name).read_text(), CJK)
 
 

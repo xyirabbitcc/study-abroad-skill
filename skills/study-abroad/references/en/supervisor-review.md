@@ -37,4 +37,6 @@ Use counterexamples and boundary conditions for theory. For fieldwork, check sel
 - Ask questions that discriminate between team output and personal judgment. Give the evidence needed for an answer and limits the applicant can acknowledge. Never invent motivation or completed experiments.
 - Keep private notes separate from outward-facing text. If editing is allowed, work on a copy in the requested format. Reread it cold, verify consequential claims against originals, inspect rendered pages, comments, revisions, links and required items. State what still prevents submission and distinguish the simulated judgment from any real decision.
 
+[Try a full review](paired-case.md). Assess the two draft claims first, then revise the last two paragraphs when equipment access changes.
+
 [中文指南](../supervisor-review.md) · [Skill index](../../SKILL.md#english)

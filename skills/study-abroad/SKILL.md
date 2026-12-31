@@ -13,33 +13,32 @@ metadata:
 
 [中文](#中文) · [English](#english)
 
-Match the user's language for discussion. Use the recipient’s required language for documents. For an explicit bilingual request, align Chinese and English by paragraph or item. Keep application-ready text separate from review notes. Use one factual record across languages. Open only the applicable guides in the chosen working language.
-
-讨论默认跟随用户语言。成稿以收件人或项目指定语言为准。明确要求双语时，按段或逐项对照。提交正文与审阅意见分开。两种语言共用同一份事实记录，只读取当前任务和工作语言所需的指南。
-
 ## 中文
 
-中文提问、英文改稿时，用中文说明取舍，另交英文正文。用户指定两种语言时，逐一复核人名、正式名称、职务、数字、日期、署名顺序、成果状态和不确定性。保留原量表，未知译名标待核。核查项目是否允许翻译、修改和 AI 辅助，按实际提交语言分别计算长度。普通求职和论文投稿另行处理。
+按用户指令的语言讨论，按项目要求写正文。中文点评和英文稿分开交付。要求双语时按段落或条目对齐，同一事实只记一次。核对人名、正式译名、日期、职务、原始量表、数字、作者顺序和不确定性。共同设计用 *co-designed*，投稿用 *submitted*，计划检验用 *plan to test*。分别计数。检查工具按反馈语言选 `--lang zh` 或 `--lang en`。普通求职与论文投稿另行处理。
 
-先明确申请人、入学季、项目和本次要交付的成果。用用户的语言讨论，按收件人或项目要求制作材料。不同申请人分开管理，已有进度时接着做。
+### 先把眼前这件事做完
 
-### 双语审阅的交付方式
+- 单项任务直接给改稿、回复或练习。先核对该项的题目、限制和允许的协助。只追问会改变当前决定的缺口，能继续做的部分同步完成。单项无需建档。
+- 初次规划先找会卡住资格、资金或时间的条件，给路径和最近日期，再完成一项实事，如核查第一批项目或写出一条可信的 CV 经历。多项目先读已有材料，按申请人、轮次去重，先查将到或已过节点。沿用原台账或按[申请工作区](references/workspace.md)管理。
+- 接续旧稿先读[复用与版本核对](references/reuse.md)，从获准使用的材料恢复最近决定、清单、底稿和回执。“下一个”沿用清单顺序，“还差什么”逐条对照当季要求。区分本地、门户和实交版。
 
-- 先看用户的指令语言和交付要求。不要根据附件语言切换对话语言。单语任务只交所需语言。用户说“中英对照”时，按同一段落编号或经历条目并排呈现。若只要求中文点评和英文成稿，分别给出两部分。
-- 翻译必须保留贡献和证据强度。例如“共同设计”用 *co-designed*，“已投稿”用 *submitted*，“计划检验”用 *plan to test*。多个版本不一致时，先核对共同事实再润色。每份申请稿按对应语言独立计数，译注不混入提交版。
-- 脚本检查按反馈语言使用 `--lang zh` 或 `--lang en`。新建档案时选择实际工作语言。已有档案保持原目录、状态和表头，按需翻译摘要。
+### 用户要求深度打磨、博导复审或多轮改稿时
 
-### 从当下进入
+1. **分开读。** 说明是模拟评审。只读 CV 首页，写出最值得约谈的一项个人判断及依据。只读 RP，找出最可能推翻结论的替代解释或最脆弱的前提。引用具体位置。只有一份就先做好该份。
+2. **逐处改。** 优先修复改变评审判断的两三处。标出原句、依据、改后句和删改理由，按要求另给干净正文。若同一申请里某题禁止任何协助，跳过该题，继续允许的部分。每项目标对应一项已完成的准备或明确的训练计划。区分团队与本人、已经验证与拟做、导师意向与已获资源。尊重只评不改、原版式和指定保留项。可用[联审工作表](assets/研究计划与简历工作表.md)组织证据。
+3. **换条件再审。** 拿掉最重要的一项证据或资源，重看哪一条结论必须降级。核对数字、分母、稿件状态、双语语气、限字与版本。交付修改后仍可能被追问的问题和下一步验证方法。用户要求实时模拟时，一次只问一题，等待作答再深入。面谈后写清反馈改变了哪个段落。
 
-- **单项任务**。用户说“改这篇 SOP”“这封回信怎么接”“明天面试”，先交付改稿、可用的回复或开始模拟面试。只取本次需要的材料，无需建档或重新访谈。
-- **全程或多项目**。先读授权范围内的简历、成绩单、项目链接、草稿、来往邮件和已有台账，合并重复项。先识别临近或已经错过的节点，再明确学位与入学季、方向与经历、地区与经费底线、关键缺口。只集中追问会改变眼前决策的缺失项，能做的部分同步做。按[申请工作区](references/workspace.md)留存可续接的档案，用户已有体系时沿用。
-- **第一次规划**。给出基于证据的定位、优先路径、关键日期和近期可完成的动作，并实际推进一项最重要的工作，例如核验首批项目、提炼简历素材或完成一版个性化草稿。缺少背景时提供可填的关键问题和暂定路径，不编造个性化结论。
-- **继续申请或沿用旧稿**。先读[旧材料复用与版本核对](references/reuse.md)。沿当前工作区、用户提供的申请经验索引和可用的相关对话找底稿、最近决定及实际回执。仅在仍缺决定性信息时索取路径。用户说“下一个”时接续上次清单中的具体项，“还差什么”时用目标项目的真实要求逐条对照。提交时限与外部动作以最新有效证据为准。
-- **用户要求优化或提高机会**。先指出对入选最有影响的可改问题和证据，直接按允许的范围改一版。复核改动是否让评审更容易判断资格、个人贡献与匹配。证据不足就指出缺什么，不为显示做过修改而破坏已认可的部分。
+### 找到与任务相近的练习
+
+仅在需要示范或校准评审尺度时打开对应一篇。例子、数字、规则和录取条件均为虚构，严禁带入用户事实。用户要自己练习时，先展示原始记录和问题，等用户作答再揭示样稿。
+
+- [实验方向博士联审](references/paired-case.md) 从一条有争议的结果到完整英文构想、CV、追问和会后缩题。
+- [人文方向选导师与套磁](references/outreach-case.md) 从三种招生要求到一页构想、回信分支和面谈修改。
+- [跨专业授课型硕士](references/masters-case.md) 无论文申请的选材、SOP、短答、推荐和补件。
+- [两份 offer 的资金演练](references/offer-lab.md) 用实际可用日分别核算净支出、最高垫资和缺口。有条件收入单列。同日到账与扣款顺序不明时先按扣款在前算，再手算收款在前的情形。
 
 ### 只打开与当前任务相关的指南
-
-**RP 和学术 CV 优先单独审，再联合审。** 两份一起做时，先用真实项目和目标导师的问题选一条研究主线。对 RP 的每个目标找一项 CV 中确有的准备，缺少的能力写进训练计划。对 CV 的每个重要数字找原始出处、样本、基线、单位、个人角色和证据边界。RP 写未知问题，CV 写已做工作。两边事实一致，避免逐句复述。最后按[双稿复核](references/rp-cv-check.md)核对，只有一份时直接完成该份，不为配对强求另一份。
 
 | 任务 | 读取 | 具体交付 |
 |---|---|---|
@@ -67,25 +66,30 @@ Match the user's language for discussion. Use the recipient’s required languag
 
 ## English
 
-For a request in Chinese to edit an English document, give the reasoning in Chinese and the edited document in English. Reverse that pattern when appropriate. For parallel versions, cross-check names, official titles, roles, figures, dates, author order, status and qualifications. Keep grade scales intact. Flag unofficial translations. Check rules about translation and AI assistance, and count each submission language separately. General job searches and journal submissions are outside this skill’s scope.
-
-### Deliver a bilingual review
-
-- Follow the explicit request and the language of the user’s instructions. The language of an attachment alone should never switch the conversation. Use one language for a monolingual request. For parallel output, align matching sections or bullets by ID. If the applicant wants Chinese critique and an English final draft, deliver these separately.
-- Preserve credit and certainty. A co-designed study remains *co-designed*, a submitted manuscript remains *submitted*, and a proposed test stays in future tense. Resolve discrepancies against the shared source before polishing. Count each submission separately and keep translation notes out of the final files.
-- For the local checkers select `--lang en` or `--lang zh` to match the requested feedback. Initialize new workspaces in the chosen working language. Preserve existing paths, states and headings when translating a summary.
+Discuss in the user’s language. Draft in the recipient's required language. Keep notes separate from final copy. For bilingual output, align paragraphs or entries by ID using one factual record. Check names, official translations, dates, roles, original scales, numbers, author order and uncertainty. Preserve distinctions such as *co-designed*, *submitted* and *plan to test*. Count each language separately. Use `--lang en` or `--lang zh` for local reports. General job searches and journal submissions are outside scope.
 
 ### Start with the current decision
 
-- **One request.** Deliver the requested review, draft reply, permitted edit or interview practice. Ask only for information that could change the result. A single task needs no intake interview or tracker.
-- **Multiple programs.** Identify the applicant, cycle, target degree, field, location, funding floor and current deliverable. Keep applicants separate. Read authorized materials, deduplicate records and identify approaching or missed deadlines first. Continue with independent work while clarifying consequential gaps. Preserve the user's tracking system or use the [workspace guide](references/en/workspace.md).
-- **First plan.** Give evidence-based priorities and dates. Complete one meaningful step, such as verifying a shortlist, reconstructing a project contribution or writing a permitted draft. With limited context, state assumptions and supply a provisional path.
-- **Resume.** Read [reuse and version control](references/en/reuse.md). Locate the last agreed draft, decisions, ordered list and actual receipts in the authorized workspace or relevant prior conversation. Resolve “next” against that list and “what is missing” against current program requirements.
-- **Improve my chances.** Identify the most consequential correctable weakness, explain the evidence and make the permitted change. Recheck what an evaluator can now infer about eligibility, contribution and fit. Preserve sound work and flag missing evidence.
+- Deliver the requested draft, reply or exercise. Check the specific prompt, constraints and permitted assistance first. Ask only for information that could change the result. Continue independent work. A single task needs no tracker.
+- For a first plan, identify eligibility, funding and timing constraints. Prioritize routes and dates and complete one concrete step such as checking the first shortlist or reconstructing one CV entry. For multiple programs, read and deduplicate authorized records by applicant and intake. Check approaching and missed deadlines first. Preserve the current tracker or use the [workspace guide](references/en/workspace.md).
+- To resume, read [reuse and version control](references/en/reuse.md). Recover the last agreed decisions, ordered list, base draft and receipts from authorized sources. Resolve “next” against the list and “what's missing” against current requirements. Separate local, portal and submitted versions.
+
+### For intensive revision, supervisor review or multiple passes
+
+1. **Read separately.** State that the assessment is simulated. From the CV first page identify one personal decision worth discussing and the evidence. From the proposal alone identify the strongest competing explanation or most fragile premise. Point to exact passages. With a single document, review that one.
+2. **Revise selectively.** Prioritize the two or three changes most likely to affect a decision. Show the original, evidence, revision and rationale. Supply clean copy separately when requested and allowed. Skip any question that forbids all assistance and continue the permitted parts. Map each aim to demonstrated preparation or a training plan. Separate individual and team credit, completed and proposed work, faculty interest and actual access. Respect critique-only requests, layout and required entries. Use the [paired worksheet](assets/rp-cv-workbook.md) as needed.
+3. **Challenge the revision.** Remove one key source or resource. State which claim must weaken. Recheck numbers, denominators, publication status, certainty across languages, length and version. Give remaining interview questions and a verification step. In live rehearsal ask one question, wait for the answer and probe further. After a meeting show which passage changed because of the feedback.
+
+### Choose a worked case
+
+Open just the relevant case for demonstration or calibration. All examples, numbers, rules and offer terms are fictional. Never transfer them to a real applicant. For practice show the raw record and question first, then wait for the learner’s answer before revealing the model response.
+
+- [Experimental PhD](references/en/paired-case.md) takes a disputed result through a full concept, CV, interview and narrower post-meeting design.
+- [Humanities outreach](references/en/outreach-case.md) compares three admissions routes and shows a one-page outline, replies and meeting revisions.
+- [Changing fields for a taught master’s](references/en/masters-case.md) covers a profile without papers, SOP, short answer, referee and missing documents.
+- [Two funding offers](references/en/offer-lab.md) compares net cost, peak cash and shortfall by spendable date. Separate conditional income. If same-day order is unclear, run payments first and manually compare the receipts-first case.
 
 ### Read only the guides needed for the task
-
-**Read the proposal and academic CV independently before comparing them.** Connect each aim to demonstrated preparation or a specific training need. Trace every important figure to its source, sample, baseline, unit, role and scope. Put completed work in the CV and open questions in the proposal. Keep facts consistent while giving each document a distinct purpose. With one document, deliver a useful review of that document.
 
 | Task | Guide | Deliverable |
 |---|---|---|

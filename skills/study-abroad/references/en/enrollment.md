@@ -30,4 +30,6 @@ Check current official sources for the destination, nationality or residence sta
 
 For each action record prerequisite, owner, deadline or follow-up date and proof. Entry permission alone leaves other steps open. At completion list remaining duties and minimal records to retain. Preserve originals.
 
+[Work through two offers](offer-lab.md) and move a stipend date to see when timing changes the decision.
+
 [中文指南](../enrollment.md) · [Skill index](../../SKILL.md#english)

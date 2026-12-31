@@ -34,4 +34,6 @@ python3 scripts/review_materials.py --lang en academic.docx --base original.docx
 
 Deliver a clean copy, annotations or targeted changes as requested. Explain the two or three changes that most affect the review. Locate each unresolved conflict and identify the record that would resolve it. Avoid unsupported scores.
 
+Copy the [blank worksheet](../../assets/rp-cv-workbook.md) or work through the [PhD case](paired-case.md).
+
 [中文指南](../rp-cv-check.md) · [Skill index](../../SKILL.md#english)

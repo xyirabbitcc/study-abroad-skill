@@ -40,4 +40,6 @@ Use the requested channel, language, subject format and attachments. Introduce t
 
 Before any authorized send, replace the recipient’s name mentally. If the email still works unchanged, strengthen the connection. Check title, institution, program, intake, attachment and permissions. Count only verified sends.
 
+[Follow a humanities application](outreach-case.md) from the admissions wording to an enquiry, outline and post-meeting revision.
+
 [中文指南](../selection.md) · [Skill index](../../SKILL.md#english)

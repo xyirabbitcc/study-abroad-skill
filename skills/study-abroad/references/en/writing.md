@@ -44,4 +44,6 @@ For awards, map criteria such as research value, service, leadership, contributi
 
 When strengths are hard to see, move an applicant-owned decision and its evidence earlier. Match evidence to research judgment, professional responsibility or leadership. Without reliable numbers use a verifiable artifact or adopted decision. Assign different roles to repeated experiences. For a reading question use work the applicant actually read. For predictions explain evidence and what would change the estimate. Cut background before cutting the decision, check total and per-item limits and retain all required subparts.
 
+[Dissect a master’s application](masters-case.md) to see what belongs in the CV, what the SOP adds and why the short answer uses different evidence.
+
 [中文指南](../writing.md) · [Skill index](../../SKILL.md#english)

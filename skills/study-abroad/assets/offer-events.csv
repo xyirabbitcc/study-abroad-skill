@@ -1,0 +1,10 @@
+offer,currency,id,date,direction,amount,status
+A,USD,deposit,2028-05-05,out,500,confirmed
+A,USD,tuition_after_credit,2028-08-15,out,4500,confirmed
+A,USD,rent,2028-08-01,out,900,estimate
+A,USD,stipend,2028-08-31,in,3200,confirmed
+A,USD,award,2028-09-01,in,2000,conditional
+B,USD,deposit,2028-05-05,out,400,confirmed
+B,USD,tuition_after_credit,2028-08-15,out,3100,confirmed
+B,USD,rent,2028-08-01,out,900,estimate
+B,USD,stipend,2028-08-10,in,1200,confirmed

@@ -5,7 +5,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from _language import Parser, configure, tr
+from _language import Parser, configure, local_open, tr
 
 
 if __name__ == "__main__":
@@ -56,8 +56,9 @@ def main():
     parser.add_argument("--avoid", action="append", default=[], help=tr("需复查的名称，可重复传入", "Name to flag, repeat for additional names"))
     args = parser.parse_args()
     try:
-        text = args.file.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError) as exc:
+        with local_open(args.file, encoding="utf-8-sig") as stream:
+            text = stream.read()
+    except (OSError, ValueError) as exc:
         parser.error(str(exc))
     issues = list(findings(text, args.avoid))
     if not text.strip():

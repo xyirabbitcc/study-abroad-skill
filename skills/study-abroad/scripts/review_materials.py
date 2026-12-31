@@ -8,7 +8,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
-from _language import Parser, configure, tr
+from _language import Parser, configure, local_open, tr
 
 
 if __name__ == "__main__":
@@ -34,33 +34,112 @@ def paragraphs(root):
     return result
 
 
+MAX_MEMBERS = 10_000
+MAX_SLIDES = 500
+MAX_XML_PART = 32_000_000
+MAX_XML_TOTAL = 64_000_000
+
+
+class OfficeParts:
+    """Only inflate requested parts. Count metadata and body XML in the same budget."""
+
+    def __init__(self, archive):
+        self.archive = archive
+        self.used = 0
+        members = archive.infolist()
+        if len(members) > MAX_MEMBERS:
+            raise ValueError(tr(f"压缩包条目超过 {MAX_MEMBERS} 个", f"More than {MAX_MEMBERS} ZIP entries"))
+        paths = {posixpath.normpath("/" + m.filename.lstrip("/")) for m in members}
+        if len(paths) != len(members):
+            raise ValueError(tr("压缩包条目路径重复", "Duplicate ZIP entry path"))
+
+    def check(self, names):
+        total = self.used
+        for name in names:
+            try:
+                size = self.archive.getinfo(name).file_size
+            except KeyError:
+                raise ValueError(tr("缺少必要的 XML 文件", "Missing a required XML part")) from None
+            if size > MAX_XML_PART:
+                raise ValueError(tr(f"单个 XML 超过 {MAX_XML_PART} 字节，请拆分文件",
+                                    f"One XML part exceeds {MAX_XML_PART} bytes. Split the file."))
+            total += size
+        if total > MAX_XML_TOTAL:
+            raise ValueError(tr(f"待读 XML 累计超过 {MAX_XML_TOTAL} 字节，请拆分文件",
+                                f"Combined XML exceeds {MAX_XML_TOTAL} bytes. Split the file."))
+
+    def xml(self, name):
+        self.check([name])
+        size = self.archive.getinfo(name).file_size
+        with self.archive.open(name) as source:
+            data = source.read(size + 1)
+        if len(data) != size:
+            raise ValueError(tr("XML 长度与条目声明不符", "XML length differs from its ZIP entry"))
+        self.used += len(data)
+        return ET.fromstring(data)
+
+
+def slide_names(office):
+    """Validate the entire presentation order before opening the first slide."""
+    limit = tr(f"幻灯片或内部幻灯片关系超过 {MAX_SLIDES} 个",
+               f"More than {MAX_SLIDES} slides or internal slide relationships")
+    rels, seen, targets = {}, set(), set()
+    for node in office.xml("ppt/_rels/presentation.xml.rels"):
+        key = node.get("Id")
+        if not key or key in seen:
+            raise ValueError(tr("关系 ID 缺失或重复", "Missing or duplicate relationship ID"))
+        seen.add(key)
+        if not node.get("Type", "").endswith("/slide") or node.get("TargetMode") == "External":
+            continue
+        if len(rels) >= MAX_SLIDES:
+            raise ValueError(limit)
+        target = node.get("Target")
+        if not target:
+            raise ValueError(tr("缺少幻灯片路径", "Missing slide target"))
+        name = posixpath.normpath(posixpath.join("/ppt", target)).lstrip("/")
+        if name in targets:
+            raise ValueError(tr("幻灯片路径重复", "Duplicate slide target"))
+        targets.add(name)
+        rels[key] = name
+
+    slides = office.xml("ppt/presentation.xml").findall("./{*}sldIdLst/{*}sldId")
+    if len(slides) > MAX_SLIDES:
+        raise ValueError(limit)
+    names, ids = [], set()
+    for slide in slides:
+        key = next((value for attr, value in slide.attrib.items() if attr.endswith("}id")), "")
+        if key not in rels:
+            raise ValueError(tr("幻灯片没有对应的内部关系", "Missing internal slide relationship"))
+        number = slide.get("id")
+        if rels[key] in names or (number and number in ids):
+            raise ValueError(tr("幻灯片 ID 或引用重复", "Duplicate slide ID or reference"))
+        names.append(rels[key])
+        ids.add(number)
+    office.check(names)
+    return names
+
+
 def read(path):
     kind = path.suffix.lower()
     if kind in (".txt", ".md"):
-        return [clean(s) for s in path.read_text(encoding="utf-8-sig").splitlines() if s.strip()], []
+        with local_open(path, encoding="utf-8-sig") as stream:
+            return [clean(s) for s in stream.read().splitlines() if s.strip()], []
     if kind not in (".pptx", ".docx"):
         raise ValueError(tr("请用 DOCX、PPTX 或 UTF-8 纯文本", "Use DOCX, PPTX or UTF-8 plain text"))
     flags = []
-    with ZipFile(path) as z:
-        def xml(name):
-            if z.getinfo(name).file_size > 32_000_000:
-                raise ValueError(tr("XML 过大，请分段核对", "XML is too large. Check smaller sections."))
-            return ET.fromstring(z.read(name))
+    with local_open(path, "rb") as source, ZipFile(source) as z:
+        office = OfficeParts(z)
         if kind == ".docx":
-            doc = xml("word/document.xml")
+            doc = office.xml("word/document.xml")
             if any(e.tag.endswith(("}del", "}ins", "}moveFrom", "}moveTo")) for e in doc.iter()):
                 flags.append(tr("正文有未决修订", "Unresolved tracked changes in the body"))
-            if "word/comments.xml" in z.namelist() and xml("word/comments.xml").find(".//{*}comment") is not None:
+            if "word/comments.xml" in z.namelist() and office.xml("word/comments.xml").find(".//{*}comment") is not None:
                 flags.append(tr("含批注", "Contains comments"))
             parts = paragraphs(doc)
         else:
-            rels = {n.get("Id"):n.get("Target") for n in xml("ppt/_rels/presentation.xml.rels")
-                    if n.get("Type", "").endswith("/slide") and n.get("TargetMode") != "External"}
             parts = []
-            for slide in xml("ppt/presentation.xml").findall("./{*}sldIdLst/{*}sldId"):
-                key = next((value for attr, value in slide.attrib.items() if attr.endswith("}id")), "")
-                name = posixpath.normpath(posixpath.join("ppt", rels[key])).lstrip("/")
-                root = xml(name)
+            for name in slide_names(office):
+                root = office.xml(name)
                 if root.get("show") in ("0", "false"):
                     flags.append(tr(f"第 {len(parts)+1} 页为隐藏页", f"Slide {len(parts)+1} is hidden"))
                 lines = paragraphs(root)

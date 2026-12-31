@@ -6,11 +6,12 @@ import os
 from datetime import date, datetime, timezone
 from pathlib import Path
 import re
+import secrets
+import stat
 import sys
-import tempfile
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from _language import Parser, configure, tr
+from _language import Parser, configure, directory, local_entry, local_open, regular_file, tr
 
 
 if __name__ == "__main__":
@@ -105,8 +106,47 @@ def parse_day(value):
     return date.fromisoformat(value)
 
 
+def read_text(path):
+    with local_open(path, encoding="utf-8") as stream:
+        return stream.read()
+
+
+def write_new(path, text):
+    with local_open(path, "x", encoding="utf-8") as stream:
+        stream.write(text)
+
+
+def entries(folder):
+    with directory(folder) as fd:
+        return [folder / name for name in os.listdir(folder if fd is None else fd)]
+
+
+def create_folder(path):
+    with directory(path.parent) as fd:
+        os.mkdir(path if fd is None else path.name, 0o700, dir_fd=fd)
+
+
+def program_dirs(root):
+    for path in sorted(entries(root / PROGRAMS)):
+        info = local_entry(path)
+        if not info or not stat.S_ISDIR(info.st_mode) or path.name.startswith("."):
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", path.name):
+            raise ValueError(tr(f"请检查项目目录 {path.name}", f"Check program folder {path.name}"))
+        yield path
+
+
+def preflight(root):
+    """Check all managed paths before add/steps can create any new records."""
+    for name in (PROFILE, SETTINGS, SHARED_TASKS, BOARD):
+        regular_file(root / name)
+    for folder in program_dirs(root):
+        for name in (CARD, TASKS, STEP_FILE):
+            regular_file(folder / name)
+
+
 def write_tasks(path, tasks):
-    with path.open("x", encoding="utf-8-sig", newline="") as f:
+    with local_open(path, "x", encoding="utf-8-sig", newline="") as f:
         out = csv.DictWriter(f, fieldnames=FIELDS)
         out.writeheader()
         for item in tasks:
@@ -116,16 +156,17 @@ def write_tasks(path, tasks):
 def setup(args):
     root = args.root
     zone(args.tz)
-    if root.exists() and (not root.is_dir() or any(root.iterdir())):
+    with directory(root, create=True) as fd:
+        occupied = bool(os.listdir(root if fd is None else fd))
+    if occupied:
         raise ValueError(tr(
             "目标非空，未覆盖。已有档案请使用 board，新档案请指定空目录",
             "Directory is not empty. Use board for existing records or choose an empty folder.",
         ))
-    profile = (ASSETS / PROFILE).read_text(encoding="utf-8")
-    root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    (root / PROGRAMS).mkdir(mode=0o700)
-    (root / PROFILE).write_text(profile, encoding="utf-8")
-    (root / SETTINGS).write_text(json.dumps({LOCAL_ZONE: args.tz}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    profile = read_text(ASSETS / PROFILE)
+    create_folder(root / PROGRAMS)
+    write_new(root / PROFILE, profile)
+    write_new(root / SETTINGS, json.dumps({LOCAL_ZONE: args.tz}, ensure_ascii=False, indent=2) + "\n")
     write_tasks(root / SHARED_TASKS, [
         tr("确认申请目标和资金底线", "Confirm your goals and minimum funding"), tr("核实成绩、语言和送分准备", "Check grades, language tests and score delivery"),
         tr("整理经历证据与可复用材料", "Collect evidence and reusable documents"), tr("核实推荐人意向和可用时间", "Confirm referee consent and availability"),
@@ -141,13 +182,13 @@ def add_project(args):
     if not args.name.strip() or len(args.name.splitlines()) != 1:
         raise ValueError(tr("项目名称须为一行非空文字", "Program name must be one nonempty line"))
     parent = args.root / PROGRAMS
-    if any(p.name.casefold() == args.code.casefold() for p in parent.iterdir()):
+    if any(p.name.casefold() == args.code.casefold() for p in entries(parent)):
         raise ValueError(tr("代号已存在，未覆盖", "Program ID already exists. Nothing was overwritten."))
-    card = (ASSETS / CARD).read_text(encoding="utf-8")
+    card = read_text(ASSETS / CARD)
     card = card.replace("{{ID}}", args.code).replace("{{TRACK}}", args.track).replace("{{NAME}}", args.name.strip())
     folder = parent / args.code
-    folder.mkdir(mode=0o700)
-    (folder / CARD).write_text(card, encoding="utf-8")
+    create_folder(folder)
+    write_new(folder / CARD, card)
     write_tasks(folder / TASKS, [
         tr(
             "核实当季资格、轮次与申请入口",
@@ -200,18 +241,18 @@ def cell(value):
 def start_steps(root, code):
     folder = root / PROGRAMS / code
     if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", code)
-            or folder.is_symlink() or not (folder / CARD).is_file()):
+            or not regular_file(folder / CARD)):
         raise ValueError(tr("请先确认已有项目和代号", "Confirm the existing program ID before adding steps"))
-    with (folder / STEP_FILE).open("x", encoding="utf-8-sig", newline="") as f:
+    with local_open(folder / STEP_FILE, "x", encoding="utf-8-sig", newline="") as f:
         csv.writer(f).writerow(STEPS)
 
 
 def read_steps(folder):
     """Only report what each individual form says. Separate draft and live versions."""
     path = folder / STEP_FILE
-    if not path.exists():
+    if not regular_file(path):
         return
-    with path.open(encoding="utf-8-sig", newline="") as f:
+    with local_open(path, encoding="utf-8-sig", newline="") as f:
         source = csv.DictReader(f)
         if sorted(source.fieldnames or []) != sorted(STEPS):
             raise ValueError(tr(f"{path} 环节表头需修复", f"Repair the steps header in {path}"))
@@ -254,7 +295,7 @@ def read_steps(folder):
 
 def read_tasks(path, code, local, now):
     today = now.date()
-    with path.open(encoding="utf-8-sig", newline="") as f:
+    with local_open(path, encoding="utf-8-sig", newline="") as f:
         source = csv.DictReader(f)
         if not source.fieldnames or sorted(source.fieldnames) != sorted(FIELDS):
             raise ValueError(tr(
@@ -319,7 +360,7 @@ def read_tasks(path, code, local, now):
 
 def make_board(root, local, now):
     target = root / BOARD
-    if target.is_symlink() or (target.exists() and not target.read_text(encoding="utf-8").startswith(MARKER)):
+    if regular_file(target) and not read_text(target).startswith(MARKER):
         raise ValueError(tr(
             "总览文件名被占用，未覆盖自有文件",
             "An unrelated file or link occupies the board path. Nothing was overwritten.",
@@ -328,12 +369,8 @@ def make_board(root, local, now):
     steps = []
     closed = 0
     tables = [(tr("共用", "Shared"), root / SHARED_TASKS)]
-    for p in sorted((root / PROGRAMS).iterdir()):
-        if not p.is_dir() or p.name.startswith("."):
-            continue
-        if p.is_symlink() or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", p.name):
-            raise ValueError(tr(f"请检查项目目录 {p.name}", f"Check program folder {p.name}"))
-        title = (p / CARD).read_text(encoding="utf-8").partition("\n")[0].lstrip("# ")
+    for p in program_dirs(root):
+        title = read_text(p / CARD).partition("\n")[0].lstrip("# ")
         links.append(tr(
             f"- [{cell(title)}](项目/{p.name}/项目卡.md) · [任务](项目/{p.name}/任务.csv)",
             f"- [{cell(title)}](programs/{p.name}/program-card.md) · [Tasks](programs/{p.name}/tasks.csv)",
@@ -396,9 +433,14 @@ def make_board(root, local, now):
                ),
                "|---|---|---|---|---|---|---|---|"]
     result = "\n".join(header + [x[1] for x in sorted(rows)]) + "\n"
-    with tempfile.NamedTemporaryFile("w", dir=root, encoding="utf-8", delete=False) as out:
-        out.write(result)
-    os.replace(out.name, target)
+    temp = root / (".board-" + secrets.token_hex(12))
+    with directory(root) as fd:
+        with local_open(temp, "x", encoding="utf-8") as out:
+            out.write(result)
+        if fd is None:
+            os.replace(temp, target)
+        else:
+            os.replace(temp.name, target.name, src_dir_fd=fd, dst_dir_fd=fd)
     print(tr(
         f"{target}  待跟进 {len(rows)} 项，重点提示 {len(issues)} 项，已关闭 {closed} 项",
         f"{target}  {len(rows)} open, {len(issues)} flagged, {closed} closed",
@@ -430,7 +472,8 @@ def main():
     args = parser.parse_args()
     if args.cmd == "init":
         setup(args)
-    cfg = json.loads((args.root / SETTINGS).read_text(encoding="utf-8"))
+    preflight(args.root)
+    cfg = json.loads(read_text(args.root / SETTINGS))
     local = zone(cfg[LOCAL_ZONE])
     if args.cmd == "add":
         add_project(args)

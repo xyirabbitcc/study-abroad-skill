@@ -37,4 +37,6 @@ python3 scripts/review_materials.py academic.docx --base original.docx --keep "P
 
 按用户要求给干净稿、带批注的审阅稿或定点修改。列出对评审判断影响最大的两三处变化。若需本人核实，写明哪份文件的哪一项、冲突来自哪里、应该核对什么凭据。不要输出空泛评分或只给改稿计划。
 
+复制[空白联审工作表](../assets/研究计划与简历工作表.md)或直接看[完整博士案例](paired-case.md)。
+
 [English guide](en/rp-cv-check.md) · [技能目录](../SKILL.md#中文)

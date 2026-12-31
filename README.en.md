@@ -10,6 +10,23 @@ The quiz works without an account, installation or file upload. For a master’s
 
 [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md#english) · [MIT](LICENSE)
 
+## Pick a problem you recognize
+
+[Try three problems with hidden answer keys](examples/practice.md) · Personal credit, a 20-minute funding deadline and same-day cash flows
+
+Read directly on GitHub. Make your own call from the records, then compare it with the worked answer. Applicants, programs and figures are fictional.
+
+| Where you are stuck | Open the case | What you can reuse |
+|---|---|---|
+| Defending a proposal and CV | [Accuracy fell from 90% to 75%. Was it leakage?](skills/study-abroad/references/en/paired-case.md) | A 464-word proposal, academic CV outline, interview probes and a 442-word revision when only four pairs are feasible |
+| Applying across fields without papers | [From journalism to evaluating public programs](skills/study-abroad/references/en/masters-case.md) | Turn 120 booking records into two CV bullets, a 287-word SOP, then use a second experience for a 69-word answer. Resolve a missing reference and compare offers. |
+| Contacting a potential supervisor | [A professor is happy to talk. Now what?](skills/study-abroad/references/en/outreach-case.md) | Three admissions routes, an email, a one-page outline, interview practice and a narrower research question |
+| Paying tuition before a stipend clears | [Why can the cheaper offer leave a USD 2,400 shortfall?](skills/study-abroad/references/en/offer-lab.md) | [Editable cash flows](skills/study-abroad/assets/offer-events.csv), a delay scenario and an instalment request |
+
+**Working on your own materials?** Copy the [proposal and CV worksheet](skills/study-abroad/assets/rp-cv-workbook.md) and fill in one project. Try the theory example below it, where one counterexample changes a central claim.
+
+> Use $study-abroad to coach me. Give me only records E1–E5 and the two original claims from the experimental PhD case. After I rewrite a CV line, ask one interview question at a time. Then show me the worked answer and the evidence that mattered most.
+
 [![A fictional CV review showing how feedback can make an applicant’s contribution precise.](assets/review.svg)](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/)
 
 ## Try a case without sharing your files
@@ -46,7 +63,7 @@ leave my originals untouched.
 
 ## Work in English, Chinese or both
 
-The [skill entry](skills/study-abroad/SKILL.md#english), all 13 guides, both templates and four command-line tools support English and Chinese. Ask in either language. Set the language of the final document independently.
+The [skill entry](skills/study-abroad/SKILL.md#english), 17 guides and cases, three paired templates and five command-line tools support English and Chinese. Ask in either language. Set the language of the final document independently.
 
 | Request | Result |
 |---|---|
@@ -64,9 +81,10 @@ Start with the [supervisor review](skills/study-abroad/references/en/supervisor-
 
 ## Local checks
 
-Four [Python scripts](skills/study-abroad/scripts/) use the Python 3.9+ standard library. The tracker needs time zone data. Run these examples from the repository root with your own file paths.
+Five [Python scripts](skills/study-abroad/scripts/) use the Python 3.9+ standard library. The tracker needs time zone data. Run these examples from the repository root with your own file paths.
 
 ```bash
+python3 skills/study-abroad/scripts/offer_budget.py skills/study-abroad/assets/offer-events.csv --cash USD=3500 --lang en
 python3 skills/study-abroad/scripts/check_text.py --lang en statement.txt --words 500 --avoid "Old University"
 python3 skills/study-abroad/scripts/check_pair.py --lang en --rp proposal.md --cv cv.md --numeric-refs
 python3 skills/study-abroad/scripts/review_materials.py --lang en cv.docx --base original.docx --keep Publications
