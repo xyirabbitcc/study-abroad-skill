@@ -10,6 +10,24 @@ The quiz works without an account, installation or file upload. For a master’s
 
 [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md#english) · [MIT](LICENSE)
 
+## Manage multiple applications with one request
+
+> Use $study-abroad to move these applications forward. Read the notices and files I provided. Work back from separate funding, reference and application dates. Revise the most urgent RP and CV, check for old school names and leave a brief and calendar I can pick up tomorrow. No sending or submitting.
+
+The assistant assembles inputs, checks rules and edits permitted materials. A local tool connects project setup, scheduling, batch checks and receipt tracking. Try two fictional programs without entering any data. Run from the repository root with a new or empty target folder.
+
+```bash
+python3 -B skills/study-abroad/scripts/flow.py ../study-demo --demo --tz America/New_York --lang en
+```
+
+Open `../study-demo/brief.md`. Funding comes first, the RP names the wrong college and the SOP is missing. Remove *Old College* from `files/research.txt` and write a few lines in `files/statement.txt` in the demo folder. Run again.
+
+```bash
+python3 -B skills/study-abroad/scripts/flow.py ../study-demo
+```
+
+Read the changes in the brief. You can import `deadlines.ics` into a private calendar. Export alone does not enable background monitoring. The scripts work offline and never send or submit. For real materials, ask the assistant to follow the [automation guide](skills/study-abroad/references/en/automation.md).
+
 ## Pick a problem you recognize
 
 [Try three problems with hidden answer keys](examples/practice.md) · Personal credit, a 20-minute funding deadline and same-day cash flows
@@ -63,7 +81,7 @@ leave my originals untouched.
 
 ## Work in English, Chinese or both
 
-The [skill entry](skills/study-abroad/SKILL.md#english), 17 guides and cases, three paired templates and five command-line tools support English and Chinese. Ask in either language. Set the language of the final document independently.
+The [skill entry](skills/study-abroad/SKILL.md#english), 18 guides and cases, three paired templates and six command-line tools support English and Chinese. Ask in either language. Set the language of the final document independently.
 
 | Request | Result |
 |---|---|
@@ -81,7 +99,7 @@ Start with the [supervisor review](skills/study-abroad/references/en/supervisor-
 
 ## Local checks
 
-Five [Python scripts](skills/study-abroad/scripts/) use the Python 3.9+ standard library. The tracker needs time zone data. Run these examples from the repository root with your own file paths.
+Six [Python scripts](skills/study-abroad/scripts/) use the Python 3.9+ standard library. The tracker needs time zone data. Run these examples from the repository root with your own file paths.
 
 ```bash
 python3 skills/study-abroad/scripts/offer_budget.py skills/study-abroad/assets/offer-events.csv --cash USD=3500 --lang en

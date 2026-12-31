@@ -12,6 +12,24 @@ Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。�
 
 [Try the supervisor quiz](https://xyirabbitcc.github.io/study-abroad-skill/quiz/en/) · [14 bilingual prompts](examples/prompts.md) · [SKILL.md](skills/study-abroad/SKILL.md) · [MIT](LICENSE)
 
+## 一句话管理多个申请
+
+> 用 $study-abroad 帮我推进这几所学校。你来读我给的通知和材料，按奖学金、推荐信、主申请分别倒排。先改最急项目的 RP 和 CV，检查其他学校的名字有没有残留。留一份我明天能接着用的简报和日历，不发信、不提交。
+
+助手整理输入、核实规则并修改获准处理的文书。新的本地工具把项目档案、倒排、批量检查和回执跟进串在一起。下面的演示只用虚构数据，无需填写任何表格。在仓库根目录运行，目标文件夹须为空或尚不存在。
+
+```bash
+python3 -B skills/study-abroad/scripts/flow.py ../study-demo --demo --tz Asia/Shanghai
+```
+
+打开 `../study-demo/brief.md`。奖学金比主申请早，RP 里残留了旧校名，SOP 还没写。试着删掉 `files/research.txt` 里的 *Old College*，在 `files/statement.txt` 写一小段话，然后运行下面这条命令。
+
+```bash
+python3 -B skills/study-abroad/scripts/flow.py ../study-demo
+```
+
+简报会告诉你哪些问题已经解决。`deadlines.ics` 可自行导入私人日历。导出不会开启后台监控。脚本不联网、不代发、不提交。用自己的资料时，直接让助手按[自动执行指南](skills/study-abroad/references/automation.md)建档。
+
 ## 找一个最像你的难题
 
 [先看题面，答完再展开参考答案](examples/practice.md) · 认领个人贡献、倒计时 20 分钟补件、同日到账与扣款
@@ -45,7 +63,7 @@ Study Abroad 是给 **Codex 和 Claude Code** 用的中英双语 Agent Skill。�
 
 ## 用一种语言，或让两种语言各做一件事
 
-同一个 [SKILL.md](skills/study-abroad/SKILL.md) 包含中文和英文入口。17 份指南与案例、三套工作表和五个本地工具都支持两种语言。默认按你的提问语言讨论，按项目要求写文书。
+同一个 [SKILL.md](skills/study-abroad/SKILL.md) 包含中文和英文入口。18 份指南与案例、三套工作表和六个本地工具都支持两种语言。默认按你的提问语言讨论，按项目要求写文书。
 
 | 你可以直接说 | 会得到什么 |
 |---|---|
@@ -90,7 +108,7 @@ $study-abroad 模拟目标导师，先分别读我的 RP 和 CV，再把每个�
 
 ## 不调用模型也能做的检查
 
-[五个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。检查工具默认显示中文，可加 `--lang en` 查看英文报告。新建档案时可选 `--lang zh` 或 `--lang en`，后续命令会自动识别原档案。
+[六个本地脚本](skills/study-abroad/scripts/) 使用 Python 3.9+ 标准库。申请看板还需要可用的系统时区数据。以下命令在仓库根目录运行，文件名换成自己的本地路径。检查工具默认显示中文，可加 `--lang en` 查看英文报告。新建档案时可选 `--lang zh` 或 `--lang en`，后续命令会自动识别原档案。
 
 ```bash
 python3 skills/study-abroad/scripts/offer_budget.py skills/study-abroad/assets/offer-events.csv --cash USD=3500

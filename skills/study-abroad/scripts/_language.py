@@ -105,7 +105,7 @@ def local_open(path, mode="r", **kwargs):
     return open(path, mode, opener=opener, **kwargs)
 
 
-def configure(*, tracker=False):
+def configure(*, tracker=False, workspace=None):
     """Choose the language before building localized help or reading tables."""
     global _language
     probe = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
@@ -120,7 +120,9 @@ def configure(*, tracker=False):
     if len(requested) > 1:
         probe.error("只能选一种语言 / Choose one language")
     _language = next(iter(requested), "zh")
-    if not tracker or options.command not in {"add", "steps", "board"} or not options.root:
+    if workspace is not None:
+        options.root = workspace
+    elif not tracker or options.command not in {"add", "steps", "board"} or not options.root:
         return
 
     # Existing workspaces have one durable schema, including pre-bilingual ones.

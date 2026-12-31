@@ -73,7 +73,7 @@ CARD = tr("项目卡.md", "program-card.md")
 TASKS = tr("任务.csv", "tasks.csv")
 STEP_FILE = tr("环节.csv", "steps.csv")
 UNSCHEDULED = tr("待排行动日", "Set an action date")
-EMPTY_EVIDENCE = {"", "-", "—", "无", "暂无", "待核", "待补", "待确认", "n/a", "tbd",
+EMPTY_EVIDENCE = {"", "-", "—", "无", "暂无", "未知", "待核", "待补", "待确认", "n/a", "tbd",
                   "none", "unknown", "unverified", "missing", "pending"}
 BOARD = tr("进度总览.md", "board.md")
 MARKER = "<!-- study-abroad:generated-board-v1 -->"
@@ -153,11 +153,15 @@ def write_tasks(path, tasks):
             out.writerow({TASK: item, STATUS: UNVERIFIED})
 
 
-def setup(args):
+def setup(args, *, allow_files=False):
     root = args.root
     zone(args.tz)
     with directory(root, create=True) as fd:
-        occupied = bool(os.listdir(root if fd is None else fd))
+        names = os.listdir(root if fd is None else fd)
+        occupied = bool(names)
+    if allow_files and names == ["files"]:
+        with directory(root / "files"):
+            occupied = False
     if occupied:
         raise ValueError(tr(
             "目标非空，未覆盖。已有档案请使用 board，新档案请指定空目录",
@@ -173,7 +177,7 @@ def setup(args):
     ])
 
 
-def add_project(args):
+def add_project(args, *, planned=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.code):
         raise ValueError(tr(
             "代号用英文字母或数字开头，可含短横线和下划线，至多 64 位",
@@ -189,6 +193,12 @@ def add_project(args):
     folder = parent / args.code
     create_folder(folder)
     write_new(folder / CARD, card)
+    if planned is not None:
+        with local_open(folder / TASKS, "x", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=FIELDS)
+            writer.writeheader()
+            writer.writerows(planned)
+        return
     write_tasks(folder / TASKS, [
         tr(
             "核实当季资格、轮次与申请入口",
@@ -235,16 +245,18 @@ def deadline(raw, name, local, now):
 
 
 def cell(value):
-    return " ".join(str(value).split()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("|", r"\|")
+    return " ".join(str(value).split()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("[", "&#91;").replace("]", "&#93;").replace("|", r"\|")
 
 
-def start_steps(root, code):
+def start_steps(root, code, *, rows=()):
     folder = root / PROGRAMS / code
     if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", code)
             or not regular_file(folder / CARD)):
         raise ValueError(tr("请先确认已有项目和代号", "Confirm the existing program ID before adding steps"))
     with local_open(folder / STEP_FILE, "x", encoding="utf-8-sig", newline="") as f:
-        csv.writer(f).writerow(STEPS)
+        writer = csv.writer(f)
+        writer.writerow(STEPS)
+        writer.writerows(rows)
 
 
 def read_steps(folder):
@@ -293,8 +305,9 @@ def read_steps(folder):
             yield "| " + " | ".join(cell(x) or "—" for x in summary) + " |"
 
 
-def read_tasks(path, code, local, now):
+def read_tasks(path, code, local, now, *, collect=None):
     today = now.date()
+    occurrences = {}
     with local_open(path, encoding="utf-8-sig", newline="") as f:
         source = csv.DictReader(f)
         if not source.fieldnames or sorted(source.fieldnames) != sorted(FIELDS):
@@ -312,6 +325,7 @@ def read_tasks(path, code, local, now):
             if not any(r.values()):
                 continue
             label = r[TASK] or tr(f"第 {source.line_num} 行缺事项", f"Missing task on line {source.line_num}")
+            occurrences[label] = occurrences.get(label, 0) + 1
             warnings = []
             state = canonical_status(r[STATUS], ACTIVE | CLOSED)
             if state in CLOSED:
@@ -354,11 +368,13 @@ def read_tasks(path, code, local, now):
             key = (first, not passed, here.timestamp() if here else float("inf"), code, source.line_num)
             columns = [code, label, state or UNVERIFIED, r[OWNER] or tr("待定", "Unassigned"), r[ACTION] or "—",
                        display, r[NEXT] or "—", " · ".join(warnings) or "—"]
+            if collect is not None:
+                collect.append((code, label, state, r, here, passed, act, warnings, occurrences[label]))
             upcoming = here if not passed else None
             yield key, "| " + " | ".join(cell(v) for v in columns) + " |", warnings, label, upcoming
 
 
-def make_board(root, local, now):
+def make_board(root, local, now, *, collect=None):
     target = root / BOARD
     if regular_file(target) and not read_text(target).startswith(MARKER):
         raise ValueError(tr(
@@ -378,7 +394,7 @@ def make_board(root, local, now):
         tables.append((p.name, p / TASKS))
         steps.extend(read_steps(p))
     for code, path in tables:
-        for item in read_tasks(path, code, local, now):
+        for item in read_tasks(path, code, local, now, collect=collect):
             if item is None:
                 closed += 1
                 continue

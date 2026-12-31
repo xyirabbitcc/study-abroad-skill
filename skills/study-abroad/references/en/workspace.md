@@ -10,7 +10,9 @@ Store records in the applicant’s chosen private location, separated by alias a
 
 **File limits**　Use ordinary files in a directory you control. Avoid symlinks and reparse points. Platforms without directory-relative open operations can only precheck paths. Avoid directories others can modify concurrently. Each DOCX or PPTX can contain up to 10,000 entries. XML parts actually read are limited to 32 MB each and 64 MB combined after decompression. Each PPTX is limited to 500 slides and 500 internal slide relationships. Re-export from the original when archive paths or slide references repeat. These are tool limits.
 
-The five tools use Python 3.9+ and the standard library. The tracker requires IANA time zone data. Run from the skill directory or use absolute script paths. Replace the example directory and time zone with the applicant's own.
+For automated setup, scheduling, briefs, receipts and calendars use the [automation guide](automation.md). Run `python3 -B scripts/flow.py "$CASE"` on existing records.
+
+The six tools use Python 3.9+ and the standard library. The tracker requires IANA time zone data. Run from the skill directory or use absolute script paths. Replace the example directory and time zone with the applicant's own.
 
 ```bash
 CASE="/path/to/private-applications/2028-fall"

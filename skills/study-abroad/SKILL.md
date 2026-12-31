@@ -1,6 +1,6 @@
 ---
 name: study-abroad
-description: "Review a PhD research proposal (RP) and academic CV together. 中英双语留学申请助手，模拟博导联审研究计划与学术简历，核对个人贡献和论文状态，准备面试追问。Use for PhD applications and graduate admissions, from faculty outreach and SOP review to scholarships, interviews and submission checks. Also covers undergraduate, exchange and fellowship applications. 支持博士申请、硕士申请、本科、交换、暑研的选校、套磁、文书、奖学金、网申与入学。"
+description: "Review a PhD research proposal (RP) and academic CV together. 中英双语留学申请助手，模拟博导联审研究计划与学术简历，核对个人贡献和论文状态，准备面试追问。Use for PhD applications and graduate admissions, from faculty outreach and SOP review to scholarships, interviews and submission checks. Automate application tracking, deadline calendars, batch document checks, receipts and daily briefs. 支持博士申请、硕士申请、本科、交换、暑研的选校、套磁、文书、奖学金、网申与入学。自动建档、倒排、批量查错、核对回执和生成日历。"
 license: MIT
 metadata:
   category: "education-research"
@@ -16,6 +16,10 @@ metadata:
 ## 中文
 
 按用户指令的语言讨论，按项目要求写正文。中文点评和英文稿分开交付。要求双语时按段落或条目对齐，同一事实只记一次。核对人名、正式译名、日期、职务、原始量表、数字、作者顺序和不确定性。共同设计用 *co-designed*，投稿用 *submitted*，计划检验用 *plan to test*。分别计数。检查工具按反馈语言选 `--lang zh` 或 `--lang en`。普通求职与论文投稿另行处理。
+
+### 全程、多项目或“帮我推进”时主动执行
+
+先读[自动执行指南](references/automation.md)。从获准的文件、对话和当季官方来源整理清单，能获取的信息不要让用户重复填表。已有档案先恢复。用 [flow.py](scripts/flow.py) 批量建档、分开倒排各截止、检查有权处理的文书，回读简报和总览。今天优先解决最早的硬约束。把范围内能做的查证、文书修改、分校版本和邮件草稿实际做完，复跑核对再交付。只想查进度时不扩大任务。用户提供新回执时，先核实对应环节和版本再登记。遇到需本人决定或另行授权的外部步骤，继续其他独立工作。仅生成日历文件不会开启提醒。
 
 ### 先把眼前这件事做完
 
@@ -67,6 +71,10 @@ metadata:
 ## English
 
 Discuss in the user’s language. Draft in the recipient's required language. Keep notes separate from final copy. For bilingual output, align paragraphs or entries by ID using one factual record. Check names, official translations, dates, roles, original scales, numbers, author order and uncertainty. Preserve distinctions such as *co-designed*, *submitted* and *plan to test*. Count each language separately. Use `--lang en` or `--lang zh` for local reports. General job searches and journal submissions are outside scope.
+
+### Act on full-cycle, multi-program and “move this forward” requests
+
+Read the [automation guide](references/en/automation.md) first. Assemble inputs from authorized files, conversation and current primary sources. Resume existing records. Use [flow.py](scripts/flow.py) to batch-create programs, schedule milestones separately and audit permitted materials. Read back the brief and board. Resolve the earliest hard constraint first. Carry out in-scope checks, actual document edits, program-specific versions and draft correspondence. Rerun and verify. Keep status-only requests narrow. Match new receipts to their exact step and version before recording them. If an external step requires a decision or separate authorization, continue independent work. Calendar export alone enables no notifications.
 
 ### Start with the current decision
 

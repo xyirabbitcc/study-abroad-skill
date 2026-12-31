@@ -135,7 +135,7 @@ class BilingualTests(unittest.TestCase):
         self.assertNotRegex(pair + audit, CJK)
 
     def test_language_specific_help(self):
-        for name in ("casebook", "check_text", "check_pair", "review_materials", "offer_budget"):
+        for name in ("casebook", "check_text", "check_pair", "review_materials", "offer_budget", "flow"):
             out = self.cli(name, "--lang", "en", "--help")
             self.assertNotRegex(out, CJK)
             self.assertIn("--lang", out)
@@ -147,7 +147,8 @@ class BilingualTests(unittest.TestCase):
         en = {p.name for p in (root / "en").glob("*.md")}
         self.assertEqual(zh, en)
         self.assertTrue({"paired-case.md", "masters-case.md", "outreach-case.md", "offer-lab.md"} <= zh)
-        self.assertEqual(len(zh), 17)
+        self.assertIn("automation.md", zh)
+        self.assertEqual(len(zh), 18)
         index = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("## English", index)
         self.assertIn("## 中文", index)
